@@ -46,6 +46,7 @@ import com.snktaxfin.app.design.Motion
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.SnkType
 import com.snktaxfin.app.design.Space
+import com.snktaxfin.app.sheets.Mark
 import com.snktaxfin.app.sheets.MarkArt
 import com.snktaxfin.app.sheets.OverprintButton
 import com.snktaxfin.app.sheets.PaperPile
@@ -88,11 +89,11 @@ fun ServicePage(service: Service, contact: Contact, onBack: () -> Unit, go: (Rou
                             Text(rupees(Business.CONSULTATION_FEE), style = SnkType.figure, color = colors.ink)
                         }
                     }
-                    service.calculators.forEachIndexed { i, calculator ->
+                    if (service.mark == Mark.Gst) {
                         SheetButton(
-                            stringResource(calculator.title),
-                            { go(Route.calculator(calculator)) },
-                            Modifier.padding(top = if (i == 0) Space.x4 else Space.x3).fillMaxWidth(),
+                            stringResource(R.string.gst_title),
+                            { go(Route.GstFromService) },
+                            Modifier.padding(top = Space.x4).fillMaxWidth(),
                         )
                     }
                     Papers(service)
@@ -101,18 +102,6 @@ fun ServicePage(service: Service, contact: Contact, onBack: () -> Unit, go: (Rou
                         { go(Route.documents(service.mark)) },
                         Modifier.padding(top = Space.x4).fillMaxWidth(),
                     )
-                    if (service.note != null) {
-                        SectionTitle(stringResource(R.string.good_to_know))
-                        Text(
-                            service.note,
-                            Modifier
-                                .fillMaxWidth()
-                                .background(colors.coralWash, RoundedCornerShape(Space.corner))
-                                .padding(Space.x6),
-                            style = SnkType.body,
-                            color = colors.ink,
-                        )
-                    }
                 }
             }
             TopBar(service.name, onBack, titleHeight) { scroll.value }

@@ -9,8 +9,8 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class BusinessContentTest {
-    @Test fun `there are seven services, each complete`() {
-        assertEquals(7, services.map { it.mark }.toSet().size)
+    @Test fun `there are four services, each complete`() {
+        assertEquals(4, services.map { it.mark }.toSet().size)
         services.forEach {
             assertTrue(it.name, it.helpsWith.isNotEmpty() && it.papers.size >= 2)
             assertEquals(it.name, it.papers.size, it.papers.toSet().size)
@@ -20,10 +20,13 @@ class BusinessContentTest {
     @Test fun `phone number is written the same way everywhere`() =
         assertEquals("91" + Business.PHONE_SHOWN.replace(" ", ""), Business.PHONE)
 
-    @Test fun `services decided by others carry a plain warning`() =
-        listOf("Insurance", "Loans", "Investments").forEach { name ->
-            assertTrue(name, !services.first { it.name == name }.note.isNullOrBlank())
-        }
+    /** Google Play accepts financial products only from organisation accounts. This app comes from a personal one. */
+    @Test fun `the app and its store page offer nothing financial`() {
+        val everything = listOf("src/main/res/values/strings.xml", "../docs/privacy-policy.html", "../play/description.txt", "../play/short-description.txt")
+            .map { File(it).readText() } + services.toString() + (privacyText + disclaimerText).toString()
+        val finance = Regex("""\b(loans?|lend\w*|insur\w*|invest\w*|mutual funds?|deposits?|emi|sip|credit|financ\w*)\b""", RegexOption.IGNORE_CASE)
+        everything.forEach { assertEquals(emptyList<String>(), finance.findAll(it).map { m -> m.value }.toList()) }
+    }
 
     @Test fun `website privacy page says the same as the app`() {
         val page = File("../docs/privacy-policy.html").readText().replace("&#x27;", "'")

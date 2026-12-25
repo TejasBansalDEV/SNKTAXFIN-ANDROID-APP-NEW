@@ -60,6 +60,7 @@ import com.snktaxfin.app.actions.Contact
 import com.snktaxfin.app.calculators.rupees
 import com.snktaxfin.app.content.Business
 import com.snktaxfin.app.content.Office
+import com.snktaxfin.app.content.certificates
 import com.snktaxfin.app.content.OfficeStatus
 import com.snktaxfin.app.content.officeStatus
 import com.snktaxfin.app.content.services
@@ -233,12 +234,10 @@ private fun clockTime(time: LocalTime): String {
 @Composable
 private fun ServiceGrid(go: (Route) -> Unit) {
     val perRow = if (roomAcross() < 240.dp) 1 else 2
-    val tiles = services.map { Triple(it.mark, it.name, Route.service(it.mark)) } +
-        Triple(Mark.ToolsTab, stringResource(R.string.home_calculators), Route.Tools)
     Column(verticalArrangement = Arrangement.spacedBy(Space.x4)) {
-        tiles.chunked(perRow).forEach { row ->
+        services.chunked(perRow).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Space.x4)) {
-                row.forEach { (mark, name, route) -> MarkTile(mark, name, perRow == 1, Modifier.weight(1f)) { go(route) } }
+                row.forEach { MarkTile(it.mark, it.name, perRow == 1, Modifier.weight(1f)) { go(Route.service(it.mark)) } }
             }
         }
     }
@@ -294,7 +293,6 @@ private fun DocumentsSheet(modifier: Modifier, onClick: () -> Unit) {
 
 @Composable
 private fun About(go: (Route) -> Unit) {
-    val certificates = stringResource(R.string.home_certificates)
     SectionTitle(stringResource(R.string.home_about))
     Column(
         Modifier
@@ -311,19 +309,21 @@ private fun About(go: (Route) -> Unit) {
             style = SnkType.label,
             color = Snk.colors.ink,
         )
-        Row(
-            Modifier
-                .padding(top = Space.x6)
-                .clip(RoundedCornerShape(Space.corner))
-                .background(Snk.colors.paper)
-                .clickable(role = Role.Button) { go(Route.Certificates) }
-                .heightIn(min = Space.touch)
-                .padding(horizontal = Space.x4),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Space.x2),
-        ) {
-            Text(certificates, style = SnkType.label, color = Snk.colors.ink)
-            Arrow()
+        if (certificates.isNotEmpty()) {
+            Row(
+                Modifier
+                    .padding(top = Space.x6)
+                    .clip(RoundedCornerShape(Space.corner))
+                    .background(Snk.colors.paper)
+                    .clickable(role = Role.Button) { go(Route.Certificates) }
+                    .heightIn(min = Space.touch)
+                    .padding(horizontal = Space.x4),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Space.x2),
+            ) {
+                Text(stringResource(R.string.home_certificates), style = SnkType.label, color = Snk.colors.ink)
+                Arrow()
+            }
         }
     }
 }

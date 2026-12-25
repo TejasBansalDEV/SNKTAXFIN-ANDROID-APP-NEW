@@ -36,7 +36,7 @@ class Contact(private val context: Context) {
         R.string.no_maps_app, office.address,
     )
 
-    fun website() = open(Intent(Intent.ACTION_VIEW, "https://${Business.WEBSITE}".toUri()), R.string.no_browser, Business.WEBSITE)
+    fun website(address: String) = open(Intent(Intent.ACTION_VIEW, "https://$address".toUri()), R.string.no_browser, address)
 
     /** Opens an email to SNK with [files] attached. The client still has to press Send. */
     fun emailFiles(files: List<Uri>, subject: String, message: String) = open(

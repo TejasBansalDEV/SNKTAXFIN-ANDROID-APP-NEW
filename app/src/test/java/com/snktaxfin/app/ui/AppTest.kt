@@ -26,6 +26,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import com.snktaxfin.app.MainActivity
+import com.snktaxfin.app.content.certificates
 import com.snktaxfin.app.content.services
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -43,10 +44,6 @@ class AppTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     private fun tap(text: String) = compose.onNodeWithText(text).performClick()
-    private fun open(calculator: String) {
-        tap("Tools")
-        compose.onNodeWithText(calculator).performScrollTo().performClick()
-    }
     private fun field(name: String) = compose.onNode(hasContentDescription(name) and hasSetTextAction())
     private fun slider(name: String) =
         compose.onNode(hasContentDescription(name) and SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo))
@@ -82,70 +79,56 @@ class AppTest {
         compose.onNodeWithText("1 of 6").assertExists()
     }
 
-    @Test fun `loans page leads to the EMI calculator`() {
-        compose.onNodeWithText("Loans").performScrollTo().performClick()
-        compose.onNodeWithText("EMI calculator").performScrollTo().performClick()
-        compose.onNodeWithText("₹21,247").assertIsDisplayed()
+    @Test fun `GST page leads to its calculator, and back`() {
+        compose.onNodeWithText("GST").performScrollTo().performClick()
+        compose.onNodeWithText("GST calculator").performScrollTo().performClick()
+        compose.onAllNodesWithText("₹11,800").onFirst().assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.onNodeWithText("Papers to bring").assertExists()
     }
 
-    @Test fun `EMI follows typed figures`() {
-        open("EMI calculator")
-        field("Loan amount").performTextReplacement("5000000")
-        field("Yearly interest").performTextReplacement("8.5")
-        field("Loan period").performTextReplacement("240")
-        compose.onNodeWithText("₹43,391").assertExists()
-        compose.onNodeWithText("₹54,13,879").assertExists()
-        compose.onNodeWithText("20 years").assertExists()
-    }
-
-    @Test fun `EMI refuses impossible figures and never shows a stale amount`() {
-        open("EMI calculator")
-        field("Loan period").performTextReplacement("0")
-        compose.onNodeWithText("Enter 1 to 480 months").assertExists()
+    @Test fun `impossible figures are refused and never show a stale amount`() {
+        tap("GST tool")
+        field("Price before GST").performTextReplacement("0")
+        compose.onNodeWithText("Enter ₹1 to ₹100 crore").assertExists()
         compose.onNodeWithText("Check the entries below").assertExists()
-        compose.onAllNodesWithText("₹21,247").assertCountEquals(0)
-        field("Loan amount").performTextInput("abc")
-        compose.onNodeWithText("Enter ₹1,000 to ₹100 crore").assertDoesNotExist()
+        compose.onAllNodesWithText("₹11,800").assertCountEquals(0)
+        field("Price before GST").performTextReplacement("500")
+        field("Price before GST").performTextInput("abc")
+        compose.onAllNodesWithText("₹590").onFirst().assertExists()
+        field("GST rate").performTextReplacement("51")
+        compose.onNodeWithText("Enter 0% to 50%").assertExists()
     }
 
-    @Test fun `sliders move the figures`() {
-        open("EMI calculator")
-        slider("Loan period").performScrollTo().performSemanticsAction(SemanticsActions.SetProgress) { it(40f) }
-        compose.onNodeWithText("₹9,650").assertExists()
-        slider("Loan period").performTouchInput { swipeRight(startX = width * 0.66f) }
-        compose.onNodeWithText("30 years").assertExists()
+    @Test fun `the slider moves the price`() {
+        tap("GST tool")
+        slider("Price before GST").performScrollTo().performSemanticsAction(SemanticsActions.SetProgress) { it(1f) }
+        compose.onAllNodesWithText("₹1,180").onFirst().assertExists()
+        slider("Price before GST").performTouchInput { swipeRight(startX = width * 0.05f) }
+        compose.onAllNodesWithText("₹11,80,000").onFirst().assertExists()
     }
 
     @Test fun `working opens from the tab and closes again`() {
-        open("EMI calculator")
+        tap("GST tool")
         tap("See the working")
-        compose.onNodeWithText("₹12,74,823").assertExists()
-        compose.onNodeWithText("0.8333%").assertExists()
+        compose.onNodeWithText("CGST, half").assertExists()
+        compose.onAllNodesWithText("₹900").assertCountEquals(2)
         tap("Hide the working")
-        compose.onAllNodesWithText("₹12,74,823").assertCountEquals(0)
+        compose.onNodeWithText("CGST, half").assertDoesNotExist()
     }
 
     @Test fun `holding the result peeks only while held`() {
-        open("EMI calculator")
-        compose.onNodeWithText("Monthly EMI").performTouchInput { down(center); advanceEventTime(900); move() }
+        tap("GST tool")
+        compose.onNodeWithText("Price with GST").performTouchInput { down(center); advanceEventTime(900); move() }
         compose.mainClock.advanceTimeBy(1500)
-        compose.onNodeWithText("₹12,74,823").assertExists()
-        compose.onNodeWithText("Monthly EMI").performTouchInput { up() }
+        compose.onNodeWithText("CGST, half").assertExists()
+        compose.onAllNodesWithText("Price with GST").onFirst().performTouchInput { up() }
         compose.waitForIdle()
-        compose.onAllNodesWithText("₹12,74,823").assertCountEquals(0)
-    }
-
-    @Test fun `loan eligibility follows the entries`() {
-        open("Loan eligibility")
-        field("EMIs you pay now").performScrollTo().performTextReplacement("5000")
-        compose.onNodeWithText("₹8,94,242").assertExists()
-        field("EMIs you pay now").performTextReplacement("30000")
-        compose.onNodeWithText("The EMIs you pay now already use", substring = true).assertExists()
-        compose.onNodeWithText("₹8,94,242").assertDoesNotExist()
+        compose.onNodeWithText("CGST, half").assertDoesNotExist()
     }
 
     @Test fun `GST can be added or found, at any rate`() {
-        open("GST calculator")
+        tap("GST tool")
         compose.onAllNodesWithText("₹11,800").onFirst().assertIsDisplayed()
         tap("GST is included")
         compose.onAllNodesWithText("₹8,474.58").onFirst().assertIsDisplayed()
@@ -155,35 +138,26 @@ class AppTest {
         compose.onAllNodesWithText("₹9,708.74").onFirst().assertExists()
     }
 
-    @Test fun `SIP and fixed deposit show their answers and warnings`() {
-        open("SIP calculator")
-        compose.onNodeWithText("₹10,32,760").assertIsDisplayed()
-        compose.onNodeWithText("nobody can promise it", substring = true).assertExists()
-        compose.onNodeWithContentDescription("Back").performClick()
-        compose.onNodeWithText("Fixed deposit").performScrollTo().performClick()
-        compose.onNodeWithText("₹1,07,186").assertIsDisplayed()
-    }
-
     @Test fun `every tab and page opens, and back always ends at home`() {
         tap("Services")
         services.forEach { compose.onNodeWithText(it.summary).performScrollTo().assertIsDisplayed() }
         tap("Contact")
         compose.onNodeWithText("94635 80756").assertIsDisplayed()
-        compose.onNodeWithText("snktaxfin.com").performScrollTo().performClick()
-        assertEquals("https://snktaxfin.com", shadowOf(compose.activity).nextStartedActivity.dataString)
+        compose.onNodeWithText("snktaxfin@gmail.com").performScrollTo().performClick()
+        assertTrue(shadowOf(compose.activity).nextStartedActivity.dataString!!.startsWith("mailto:snktaxfin@gmail.com"))
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
-        compose.onNodeWithText("Privacy and disclaimer").performScrollTo().performClick()
+        compose.onNodeWithText("Privacy policy and disclaimer").performScrollTo().performClick()
         compose.onNodeWithText("What this app collects").assertIsDisplayed()
+        compose.onNodeWithText("gst.gov.in").performScrollTo().performClick()
+        assertEquals("https://gst.gov.in", shadowOf(compose.activity).nextStartedActivity.dataString)
         compose.onNodeWithContentDescription("Back").performClick()
-        compose.onNodeWithText("Tax, legal and financial help in Ludhiana").assertExists()
+        compose.onNodeWithText("Tax and legal help in Ludhiana").assertExists()
     }
 
-    @Test fun `a certificate opens and closes`() {
-        compose.onNodeWithText("See certificates").performScrollTo().performClick()
-        compose.onNodeWithText("Bar Council enrolment").performScrollTo().performClick()
-        compose.onNodeWithText("Pinch or double-tap to look closer").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Close").performClick()
-        compose.onNodeWithText("Pinch or double-tap to look closer").assertDoesNotExist()
+    @Test fun `certificates are offered only when there are scans`() {
+        compose.onNodeWithText("Gopal Bansal").assertExists()
+        val button = compose.onNodeWithText("See certificates")
+        if (certificates.isEmpty()) button.assertDoesNotExist() else button.assertExists()
     }
 
     @Test fun `everything tappable is at least 48dp tall`() {
@@ -192,20 +166,15 @@ class AppTest {
             repeat(nodes.fetchSemanticsNodes().size) { nodes[it].assertHeightIsAtLeast(48.dp) }
         }
         check()
-        for (tab in listOf("Services", "Contact")) {
+        for (tab in listOf("Services", "GST tool", "Contact")) {
             tap(tab)
             check()
-        }
-        for (calculator in listOf("EMI calculator", "GST calculator")) {
-            open(calculator)
-            check()
-            compose.onNodeWithContentDescription("Back").performClick()
         }
         tap("Home")
         compose.onNodeWithText("Send your papers").performScrollTo().performClick()
         check()
         compose.onNodeWithContentDescription("Back").performClick()
-        compose.onNodeWithText("Loans").performScrollTo().performClick()
+        compose.onNodeWithText("Legal consultation").performScrollTo().performClick()
         check()
     }
 }

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -48,19 +47,15 @@ import androidx.compose.ui.window.DialogProperties
 import com.snktaxfin.app.R
 import com.snktaxfin.app.content.Business
 import com.snktaxfin.app.content.Certificate
-import com.snktaxfin.app.content.certificates
 import com.snktaxfin.app.design.Motion
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.SnkType
 import com.snktaxfin.app.design.Space
-import com.snktaxfin.app.design.isTight
 import com.snktaxfin.app.sheets.Cross
-import com.snktaxfin.app.sheets.Mark
-import com.snktaxfin.app.sheets.MarkArt
 import kotlinx.coroutines.launch
 
 @Composable
-fun CertificatesPage(onBack: () -> Unit) {
+fun CertificatesPage(certificates: List<Certificate>, onBack: () -> Unit) {
     var opened by rememberSaveable { mutableStateOf<Int?>(null) }
     SubPage(Business.OWNER, onBack) {
         Text("${Business.OWNER_ROLE}. ${Business.EXPERIENCE}.", style = SnkType.body, color = Snk.colors.inkSoft)
@@ -84,31 +79,13 @@ fun CertificatesPage(onBack: () -> Unit) {
     opened?.let { Viewer(certificates[it]) { opened = null } }
 }
 
-/** The scan, lying flat and undecorated. Until there is one, an obvious sample. */
+/** The scan, lying flat and undecorated. */
 @Composable
-private fun Paper(certificate: Certificate, modifier: Modifier) {
-    val colors = Snk.colors
-    if (certificate.scan != null) {
-        Image(
-            painterResource(certificate.scan), certificate.name,
-            modifier.border(1.dp, colors.line, RoundedCornerShape(Space.corner)).clip(RoundedCornerShape(Space.corner)),
-            contentScale = ContentScale.FillWidth,
-        )
-        return
-    }
-    Column(
-        modifier
-            .then(if (isTight()) Modifier else Modifier.aspectRatio(1.414f))
-            .background(colors.aquaWash, RoundedCornerShape(Space.corner))
-            .padding(Space.x6),
-        Arrangement.spacedBy(Space.x3, Alignment.CenterVertically),
-        Alignment.CenterHorizontally,
-    ) {
-        MarkArt(Mark.Documents, Modifier.size(64.dp))
-        Text(stringResource(R.string.certificates_sample), style = SnkType.heading, color = colors.ink, textAlign = TextAlign.Center)
-        Text(stringResource(R.string.certificates_sample_note), style = SnkType.small, color = colors.ink, textAlign = TextAlign.Center)
-    }
-}
+private fun Paper(certificate: Certificate, modifier: Modifier) = Image(
+    painterResource(certificate.scan), certificate.name,
+    modifier.border(1.dp, Snk.colors.line, RoundedCornerShape(Space.corner)).clip(RoundedCornerShape(Space.corner)),
+    contentScale = ContentScale.FillWidth,
+)
 
 /** One certificate on the whole screen. Pinch or double-tap to look closer. */
 @Composable

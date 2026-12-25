@@ -28,8 +28,8 @@ import java.math.BigDecimal
 data class Part(val name: String, val amount: BigDecimal, val shown: String)
 
 /**
- * Two amounts as two sheets, laid on each other from the same left edge and drawn to one scale: a loan and its
- * interest, a price and its tax, savings and their growth. The length where they cross compares them exactly.
+ * Two amounts as two sheets, laid on each other from the same left edge and drawn to one scale: a price and its
+ * tax. The length where they cross compares them exactly.
  * When [current] is false the sheets fade and the amounts are hidden, because they no longer match the entries.
  */
 @Composable

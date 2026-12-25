@@ -8,18 +8,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.snktaxfin.app.R
+import com.snktaxfin.app.actions.Contact
 import com.snktaxfin.app.content.disclaimerText
+import com.snktaxfin.app.content.officialSites
 import com.snktaxfin.app.content.privacyText
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.SnkType
 import com.snktaxfin.app.design.Space
 
 @Composable
-fun PrivacyPage(onBack: () -> Unit) {
-    SubPage(stringResource(R.string.privacy), onBack) {
+fun PrivacyPage(contact: Contact, onBack: () -> Unit) {
+    SubPage(stringResource(R.string.privacy_policy), onBack) {
         Sections(privacyText)
         SectionTitle(stringResource(R.string.disclaimer))
         Sections(disclaimerText)
+        SectionTitle(stringResource(R.string.official_sites), gap = Space.x1)
+        officialSites.forEach { LinkRow(it.name, it.address, last = it == officialSites.last()) { contact.website(it.address) } }
     }
 }
 

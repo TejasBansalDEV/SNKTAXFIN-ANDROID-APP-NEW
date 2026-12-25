@@ -31,7 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.snktaxfin.app.R
 import com.snktaxfin.app.actions.Contact
-import com.snktaxfin.app.content.Calculator
+import com.snktaxfin.app.content.certificates
 import com.snktaxfin.app.content.serviceFor
 import com.snktaxfin.app.content.services
 import com.snktaxfin.app.design.Motion
@@ -46,24 +46,24 @@ import java.time.ZonedDateTime
 @JvmInline
 value class Route(val key: String) {
     val service: Mark? get() = key.removePrefix(SERVICE).takeIf { key.startsWith(SERVICE) }?.let(Mark::valueOf)
-    val calculator: Calculator? get() = key.removePrefix(TOOL).takeIf { key.startsWith(TOOL) }?.let(Calculator::valueOf)
 
     /** The service the papers are for, if the client came from a service page. */
     val papersFor: Mark? get() = key.removePrefix(DOCUMENTS).takeIf { key.startsWith(DOCUMENTS) && it.isNotEmpty() }?.let(Mark::valueOf)
 
     companion object {
         private const val SERVICE = "service/"
-        private const val TOOL = "tool/"
         private const val DOCUMENTS = "documents/"
         val Home = Route("home")
         val Services = Route("services")
-        val Tools = Route("tools")
+        val Gst = Route("gst")
         val Contact = Route("contact")
+
+        /** The GST calculator again, but opened from the GST service, so Back returns there. */
+        val GstFromService = Route("gst-from-service")
         val Certificates = Route("certificates")
         val Privacy = Route("privacy")
-        val tabs = listOf(Home, Services, Tools, Contact)
+        val tabs = listOf(Home, Services, Gst, Contact)
         fun service(mark: Mark) = Route(SERVICE + mark.name)
-        fun calculator(calculator: Calculator) = Route(TOOL + calculator.name)
         fun documents(about: Mark? = null) = Route(DOCUMENTS + about?.name.orEmpty())
     }
 }
@@ -108,7 +108,7 @@ fun App(start: Route = Route.Home, clock: () -> ZonedDateTime = ZonedDateTime::n
                 tabs = listOf(
                     TabItem(Mark.HomeTab, stringResource(R.string.tab_home)),
                     TabItem(Mark.ServicesTab, stringResource(R.string.tab_services)),
-                    TabItem(Mark.ToolsTab, stringResource(R.string.tab_tools)),
+                    TabItem(Mark.GstTab, stringResource(R.string.tab_gst)),
                     TabItem(Mark.ContactTab, stringResource(R.string.tab_contact)),
                 ),
                 selected = Route.tabs.indexOf(here),
@@ -121,15 +121,16 @@ fun App(start: Route = Route.Home, clock: () -> ZonedDateTime = ZonedDateTime::n
 @Composable
 private fun Page(route: Route, contact: Contact, clock: () -> ZonedDateTime, go: (Route) -> Unit, back: () -> Unit) {
     val service = route.service
-    val calculator = route.calculator
     when {
         service != null -> ServicePage(serviceFor(service), contact, back, go)
-        calculator != null -> CalculatorPage(calculator, back)
         route.key.startsWith(Route.documents().key) -> DocumentsPage(route.papersFor, contact, back)
-        route == Route.Certificates -> CertificatesPage(back)
-        route == Route.Privacy -> PrivacyPage(back)
+        route == Route.Certificates -> CertificatesPage(certificates, back)
+        route == Route.Privacy -> PrivacyPage(contact, back)
         route == Route.Services -> ServicesPage(go)
-        route == Route.Tools -> ToolsPage(go)
+        route == Route.Gst -> TabPage(stringResource(R.string.gst_title), stringResource(R.string.gst_summary)) {
+            Column(Modifier.padding(top = Space.x6)) { GstCalculator() }
+        }
+        route == Route.GstFromService -> SubPage(stringResource(R.string.gst_title), back) { GstCalculator() }
         route == Route.Contact -> ContactPage(contact, clock)
         else -> HomePage(contact, go, clock)
     }
@@ -139,17 +140,6 @@ private fun Page(route: Route, contact: Contact, clock: () -> ZonedDateTime, go:
 private fun ServicesPage(go: (Route) -> Unit) = TabPage(stringResource(R.string.tab_services), stringResource(R.string.services_note)) {
     Column(Modifier.padding(top = Space.x4)) {
         services.forEach { MarkRow(it.mark, it.name, it.summary, last = it == services.last()) { go(Route.service(it.mark)) } }
-    }
-}
-
-@Composable
-private fun ToolsPage(go: (Route) -> Unit) = TabPage(stringResource(R.string.home_calculators), stringResource(R.string.tools_note)) {
-    Column(Modifier.padding(top = Space.x4)) {
-        Calculator.entries.forEach {
-            MarkRow(it.mark, stringResource(it.title), stringResource(it.summary), last = it == Calculator.entries.last()) {
-                go(Route.calculator(it))
-            }
-        }
     }
 }
 

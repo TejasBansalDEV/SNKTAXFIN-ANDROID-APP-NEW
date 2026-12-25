@@ -72,7 +72,7 @@ fun TabBar(tabs: List<TabItem>, selected: Int, onSelect: (Int) -> Unit, modifier
                 )
                 Text(
                     tab.name,
-                    Modifier.padding(top = Space.x1).shrinkToFit(),
+                    Modifier.padding(start = Space.x1, end = Space.x1, top = Space.x1).shrinkToFit(),
                     style = SnkType.tab,
                     color = lerp(colors.inkSoft, colors.ink, tint),
                     maxLines = 1,

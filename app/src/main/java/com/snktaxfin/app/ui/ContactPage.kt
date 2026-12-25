@@ -42,16 +42,15 @@ fun ContactPage(contact: Contact, clock: () -> ZonedDateTime) {
         }
         ContactButtons(contact)
         val subject = stringResource(R.string.email_subject)
-        SectionTitle(stringResource(R.string.contact_online), gap = Space.x1)
-        LinkRow(stringResource(R.string.email), Business.EMAIL) { contact.email(subject) }
-        LinkRow(stringResource(R.string.contact_website), Business.WEBSITE, last = true, onClick = contact::website)
+        LinkRow(stringResource(R.string.email), Business.EMAIL, Modifier.padding(top = Space.x3), last = true) { contact.email(subject) }
         Visit(contact)
     }
 }
 
+/** A row that opens something: a name above its address. */
 @Composable
-private fun LinkRow(name: String, value: String, last: Boolean = false, onClick: () -> Unit) {
-    LedgerRow(Modifier.clickable(role = Role.Button, onClick = onClick), last) {
+fun LinkRow(name: String, value: String, modifier: Modifier = Modifier, last: Boolean = false, onClick: () -> Unit) {
+    LedgerRow(modifier.clickable(role = Role.Button, onClick = onClick), last) {
         Column(Modifier.weight(1f).padding(end = Space.x3)) {
             Text(name, style = SnkType.small, color = Snk.colors.inkSoft)
             Text(value, Modifier.shrinkToFit(), style = SnkType.body, color = Snk.colors.ink, softWrap = false)

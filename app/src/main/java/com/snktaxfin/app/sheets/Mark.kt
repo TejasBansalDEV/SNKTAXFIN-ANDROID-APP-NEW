@@ -30,37 +30,13 @@ enum class Mark(val coral: Path, val aqua: Path) {
     /** Two pans of a balance. */
     Legal(bowl(34, 38, 30), bowl(60, 58, 30)),
 
-    /** Something that matters, behind a shield. */
-    Insurance(block(4, 34, 50, 80), shield(26, 8, 86, 88)),
-
-    /** A home and its roof. */
-    Loans(block(16, 38, 72, 88), wedge(4 to 54, 44 to 6, 84 to 54)),
-
-    /** Slow growth, then the climb. */
-    Investments(quarter(4, 88, 60), wedge(16 to 88, 84 to 88, 84 to 8)),
-
     /** A paper going into a file. */
     Documents(block(14, 6, 64, 66), block(4, 42, 84, 88)),
 
-    /** Calculators: a loan and its interest, */
-    Emi(block(4, 14, 88, 56), block(4, 38, 58, 88)),
-
-    /** a loan that fits under a limit, */
-    Eligibility(disc(46, 56, 32), block(4, 8, 88, 42)),
-
-    /** a percent sign, */
-    Percent(both(disc(26, 28, 22), disc(66, 66, 22)), wedge(54 to 6, 84 to 6, 38 to 88, 8 to 88)),
-
-    /** small steps under a rising line, */
-    Sip(both(block(4, 60, 28, 88), block(33, 38, 57, 88), block(62, 14, 86, 88)), wedge(4 to 88, 88 to 88, 88 to 28)),
-
-    /** and a coin put away in a box. */
-    Deposit(block(4, 42, 84, 88), disc(44, 34, 28)),
-
-    /** Tabs: the S of the logo, two sheets, a plus sign, and two people talking. */
+    /** Tabs: the S of the logo, two sheets, a percent sign, and two people talking. */
     HomeTab(letterS(Tint.Coral), letterS(Tint.Aqua)),
     ServicesTab(block(4, 8, 62, 66), block(30, 32, 88, 90)),
-    ToolsTab(block(32, 6, 60, 90), block(4, 34, 88, 62)),
+    GstTab(both(disc(26, 28, 22), disc(66, 66, 22)), wedge(54 to 6, 84 to 6, 38 to 88, 8 to 88)),
     ContactTab(disc(34, 36, 30), disc(60, 60, 30)),
 }
 
@@ -111,23 +87,6 @@ private fun around(x: Int, y: Int, r: Int) = Rect(Offset(x.toFloat(), y.toFloat(
 private fun disc(x: Int, y: Int, r: Int) = Path().apply { addOval(around(x, y, r)) }
 
 private fun bowl(x: Int, y: Int, r: Int) = Path().apply { arcTo(around(x, y, r), 0f, 180f, true); close() }
-
-private fun shield(l: Int, t: Int, r: Int, b: Int) = Path().apply {
-    val mid = (l + r) / 2f
-    val shoulder = t + (b - t) * 0.42f
-    moveTo(l.toFloat(), t.toFloat())
-    lineTo(r.toFloat(), t.toFloat())
-    lineTo(r.toFloat(), shoulder)
-    cubicTo(r.toFloat(), b - 22f, mid + 12f, b - 6f, mid, b.toFloat())
-    cubicTo(mid - 12f, b - 6f, l.toFloat(), b - 22f, l.toFloat(), shoulder)
-    close()
-}
-
-private fun quarter(x: Int, y: Int, r: Int) = Path().apply {
-    moveTo(x.toFloat(), y.toFloat())
-    arcTo(around(x, y, r), 270f, 90f, false)
-    close()
-}
 
 private fun wedge(vararg points: Pair<Int, Int>) = Path().apply {
     points.forEachIndexed { i, (x, y) -> if (i == 0) moveTo(x.toFloat(), y.toFloat()) else lineTo(x.toFloat(), y.toFloat()) }

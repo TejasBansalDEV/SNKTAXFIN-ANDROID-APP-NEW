@@ -40,7 +40,7 @@ import com.snktaxfin.app.design.Space
 import com.snktaxfin.app.design.isTight
 
 /** What a [FigureField] holds, which decides its keyboard, symbols and allowed characters. */
-enum class FigureKind { Rupees, Percent, Months }
+enum class FigureKind { Rupees, Percent }
 
 /** A labelled figure that can be typed exactly. [problem] replaces nothing silently: it says what to enter. */
 @Composable
@@ -50,7 +50,6 @@ fun FigureField(
     label: String,
     problem: String?,
     modifier: Modifier = Modifier,
-    unit: String? = null,
 ) {
     val colors = Snk.colors
     val source = remember { MutableInteractionSource() }
@@ -91,9 +90,6 @@ fun FigureField(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(Modifier.weight(1f), propagateMinConstraints = true) { field() }
-                        if (unit != null) {
-                            Text(unit, Modifier.padding(start = Space.x1), style = SnkType.body, color = colors.inkSoft)
-                        }
                     }
                 },
             )
@@ -108,7 +104,6 @@ private fun onlyFigures(kind: FigureKind) = InputTransformation {
     val typed = asCharSequence().toString()
     val ok = when (kind) {
         FigureKind.Rupees -> typed.length <= 10 && typed.all(Char::isAsciiDigit)
-        FigureKind.Months -> typed.length <= 3 && typed.all(Char::isAsciiDigit)
         FigureKind.Percent -> typed.length <= 5 && typed.count { it == '.' } <= 1 && typed.all { it.isAsciiDigit() || it == '.' }
     }
     if (!ok) revertAllChanges()
@@ -123,6 +118,5 @@ private fun shownAs(kind: FigureKind) = OutputTransformation {
             insert(0, "₹")
         }
         FigureKind.Percent -> insert(length, "%")
-        FigureKind.Months -> Unit
     }
 }

@@ -58,61 +58,37 @@ class MotionClip {
         compose.setContent { SnkTheme(dark = false) { App(clock = { monday }) } }
     }
 
-    @Test fun restOfTheApp() {
-        start("rest")
-        film(1500)
-        scroll(420)
-        tap("Services")
-        film(1500)
-        tap("Contact")
-        film(1100)
-        tap("Tools")
-        film(1100)
-        tap("GST calculator")
-        film(1000)
-        tap("40%")
-        film(1200)
-        tap("GST is included")
-        film(1300)
-        compose.onNodeWithContentDescription("Back").performSemanticsAction(SemanticsActions.OnClick)
-        film(700)
-        tap("SIP calculator")
-        film(900)
-        tap("See the working")
-        film(1700)
-    }
-
     @Test fun tour() {
         start("tour")
         film(2200)
         scroll(420)
-        compose.onNodeWithText("Loans").performTouchInput { down(center) }
+        compose.onNodeWithText("GST").performTouchInput { down(center) }
         film(260)
-        compose.onNodeWithText("Loans").performTouchInput { up() }
+        compose.onNodeWithText("GST").performTouchInput { up() }
         film(1500)
         scroll(420)
-        for (paper in listOf("PAN card", "Aadhaar card", "Bank statements")) {
+        for (paper in listOf("PAN card", "Aadhaar card", "Photograph")) {
             tap(paper)
             film(620)
         }
         film(300)
         compose.onNodeWithContentDescription("Back").performSemanticsAction(SemanticsActions.OnClick)
         film(1100)
-        tap("Tools")
+        tap("GST tool")
         film(1100)
-        tap("EMI calculator")
-        film(900)
-        val period = compose.onNode(
-            hasContentDescription("Loan period") and SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo),
+        val price = compose.onNode(
+            hasContentDescription("Price before GST") and SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo),
         )
-        for (halfYears in 11..40) {
-            period.performSemanticsAction(SemanticsActions.SetProgress) { it(halfYears.toFloat()) }
+        for (stop in 20..45) {
+            price.performSemanticsAction(SemanticsActions.SetProgress) { it(stop.toFloat()) }
             film(64)
         }
         film(900)
         tap("See the working")
         film(2000)
         tap("Hide the working")
-        film(1000)
+        film(900)
+        tap("Contact")
+        film(1300)
     }
 }

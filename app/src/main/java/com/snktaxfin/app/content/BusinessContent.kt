@@ -8,6 +8,9 @@ import java.time.LocalTime
 /**
  * Everything the app says about SNK Tax Fin. Change a fact here and every screen follows.
  * All wording is a draft until Gopal Bansal has approved it.
+ *
+ * It holds no loans, insurance, investments or other financial products. Google Play accepts those only from an
+ * organisation account, and this app is published from a personal one.
  */
 object Business {
     const val NAME = "SNK Tax Fin"
@@ -20,7 +23,6 @@ object Business {
     const val PHONE = "919463580756"
     const val PHONE_SHOWN = "94635 80756"
     const val EMAIL = "snktaxfin@gmail.com"
-    const val WEBSITE = "snktaxfin.com"
 
     const val CONSULTATION_FEE = 2_500L
 
@@ -37,30 +39,36 @@ object Business {
 /**
  * Professional certificates only. Never add Aadhaar, PAN or any other identity proof: anything in the app can be
  * copied by anyone who downloads it. Before adding a [scan], hide signatures and personal numbers in the picture
- * and write "SNK Tax Fin" across it. Without a scan, a clearly marked sample is shown.
+ * and write "SNK Tax Fin" across it.
  */
-data class Certificate(val name: String, @DrawableRes val scan: Int? = null)
+data class Certificate(val name: String, @DrawableRes val scan: Int)
 
-val certificates = listOf(
-    Certificate("Bar Council enrolment"),
-    Certificate("LL.B"),
-    Certificate("MA (Economics)"),
-    Certificate("CS (Executive)"),
-    Certificate("NISM"),
+/**
+ * While this is empty, Home lists the qualifications and offers no certificates page. Waiting for scans of: Bar
+ * Council enrolment, LL.B, MA (Economics), CS (Executive) and NISM.
+ */
+val certificates = listOf<Certificate>()
+
+/** Where to check what the government itself says. */
+data class OfficialSite(val name: String, val address: String)
+
+val officialSites = listOf(
+    OfficialSite("Income Tax Department", "incometax.gov.in"),
+    OfficialSite("Goods and Services Tax", "gst.gov.in"),
+    OfficialSite("GST rates", "cbic-gst.gov.in"),
+    OfficialSite("Ministry of Corporate Affairs", "mca.gov.in"),
 )
 
 data class Office(val name: String, val address: String)
 
-/** One service page. [note] is for anything a client must not misunderstand. */
+/** One service page. */
 data class Service(
     val mark: Mark,
     val name: String,
     val summary: String,
     val helpsWith: List<String>,
     val papers: List<String>,
-    val note: String? = null,
     val showsFee: Boolean = false,
-    val calculators: List<Calculator> = emptyList(),
 )
 
 val services = listOf(
@@ -72,14 +80,13 @@ val services = listOf(
             "Checking tax already paid, and any refund due",
             "Knowing which papers and proofs you need",
         ),
-        listOf("PAN card", "Aadhaar card", "Form 16 from your employer", "Bank statements for the year", "Proof of investments and deductions"),
+        listOf("PAN card", "Aadhaar card", "Form 16 from your employer", "Bank statements for the year", "Proof of the deductions you claim"),
     ),
     Service(
         Mark.Gst, "GST",
         "Registration, returns and advice for your business.",
         listOf("New GST registration", "GST return filing", "Advice on following GST rules"),
         listOf("PAN card", "Aadhaar card", "Photograph", "Proof of business address", "Bank statement or cancelled cheque", "Sales and purchase bills"),
-        calculators = listOf(Calculator.Gst),
     ),
     Service(
         Mark.Company, "Company and ROC",
@@ -93,29 +100,6 @@ val services = listOf(
         listOf("Consultation with an advocate", "Contracts and business agreements", "Legal notices"),
         listOf("Any notice or letter you received", "Agreements or contracts involved", "Identity proof", "A short note of dates and events"),
         showsFee = true,
-    ),
-    Service(
-        Mark.Insurance, "Insurance",
-        "Help with understanding cover and the paperwork.",
-        listOf("Understanding what a policy covers", "Paperwork for a new policy"),
-        listOf("Identity proof", "Address proof", "Age proof", "Papers of any policy you already have"),
-        note = "The insurance company provides the cover. Read its policy document before you pay.",
-    ),
-    Service(
-        Mark.Loans, "Loans",
-        "Get your papers ready, and see what a loan really costs.",
-        listOf("Understanding EMI and total interest", "Preparing papers for a loan application"),
-        listOf("PAN card", "Aadhaar card", "Salary slips or income tax returns", "Bank statements", "Property papers, for a home loan"),
-        note = "The bank or lender decides on every loan. Approval is never guaranteed.",
-        calculators = listOf(Calculator.Emi, Calculator.Eligibility),
-    ),
-    Service(
-        Mark.Investments, "Investments",
-        "Talk through your investments and the tax on them.",
-        listOf("Understanding tax on investments", "Keeping the right records for your return"),
-        listOf("PAN card", "Aadhaar card", "Bank details", "Statements of current investments"),
-        note = "Investments can lose value. Read all scheme documents before you invest.",
-        calculators = listOf(Calculator.Sip, Calculator.FixedDeposit),
     ),
 )
 

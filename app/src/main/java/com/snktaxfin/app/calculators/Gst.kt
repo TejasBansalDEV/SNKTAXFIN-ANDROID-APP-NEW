@@ -4,6 +4,8 @@ import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
 
+private val HUNDRED = BigDecimal(100)
+
 data class GstResult(val price: BigDecimal, val tax: BigDecimal) {
     val total: BigDecimal = price + tax
 

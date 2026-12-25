@@ -8,13 +8,10 @@ import org.junit.Test
 
 class EntriesTest {
     @Test fun `limits are included and nothing outside them works`() {
-        listOf("1000", "1000000000").forEach { assertNotNull(it, amountOf(it, 1000)) }
-        listOf("", "999", "1000000001", "abc").forEach { assertNull(it, amountOf(it, 1000)) }
-        assertNotNull(amountOf("0", 0))
+        listOf("1", "1000000000").forEach { assertNotNull(it, amountOf(it)) }
+        listOf("", "0", "1000000001", "abc").forEach { assertNull(it, amountOf(it)) }
         listOf("0", "50", "8.25", "7.").forEach { assertNotNull(it, percentOf(it)) }
         listOf("", ".", "50.1", "-1").forEach { assertNull(it, percentOf(it)) }
-        listOf("1", "480").forEach { assertNotNull(it, monthsOf(it)) }
-        listOf("", "0", "481").forEach { assertNull(it, monthsOf(it)) }
     }
 
     @Test fun `commas follow Indian grouping`() {
@@ -25,10 +22,8 @@ class EntriesTest {
     }
 
     @Test fun `slider stops only go up and the nearest is found`() {
-        for (stops in listOf(Stops.lumpSum, Stops.income, Stops.monthly, Stops.monthlyOrNone, Stops.bill)) {
-            assertEquals(stops.sorted().distinct(), stops)
-        }
-        assertEquals(1_000_000L, Stops.lumpSum[Stops.nearest(Stops.lumpSum, BigDecimal(1_012_345))])
-        assertEquals(Stops.lumpSum.lastIndex, Stops.nearest(Stops.lumpSum, MAX_AMOUNT))
+        assertEquals(Stops.amounts.sorted().distinct(), Stops.amounts)
+        assertEquals(10_000L, Stops.amounts[Stops.nearest(BigDecimal(10_123))])
+        assertEquals(Stops.amounts.lastIndex, Stops.nearest(MAX_AMOUNT))
     }
 }

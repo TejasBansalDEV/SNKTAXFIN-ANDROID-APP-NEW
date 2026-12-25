@@ -134,6 +134,12 @@ class DocumentsTest {
         compose.onNodeWithText("No files yet").assertExists()
     }
 
+    @Config(qualifiers = STORE_PHONE) @Test fun `store picture of chosen files`() {
+        openFromGst()
+        pick("Choose files", "GST registration.pdf", "Shop address.jpg")
+        compose.savePicture("phone-3-send-papers", STORE)
+    }
+
     @Test fun `closing the picker changes nothing`() {
         openFromGst()
         compose.onNodeWithText("Choose files").performClick()
