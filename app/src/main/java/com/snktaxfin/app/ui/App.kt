@@ -1,5 +1,6 @@
 package com.snktaxfin.app.ui
 
+import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -31,12 +32,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.snktaxfin.app.R
 import com.snktaxfin.app.actions.Contact
-import com.snktaxfin.app.content.certificates
 import com.snktaxfin.app.content.serviceFor
 import com.snktaxfin.app.content.services
 import com.snktaxfin.app.design.Motion
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.Space
+import com.snktaxfin.app.published.Documents
 import com.snktaxfin.app.sheets.Mark
 import com.snktaxfin.app.sheets.TabBar
 import com.snktaxfin.app.sheets.TabItem
@@ -60,7 +61,8 @@ value class Route(val key: String) {
 
         /** The GST calculator again, but opened from the GST service, so Back returns there. */
         val GstFromService = Route("gst-from-service")
-        val Certificates = Route("certificates")
+        val Published = Route("published")
+        val Owner = Route("owner")
         val Privacy = Route("privacy")
         val tabs = listOf(Home, Services, Gst, Contact)
         fun service(mark: Mark) = Route(SERVICE + mark.name)
@@ -70,9 +72,14 @@ value class Route(val key: String) {
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun App(start: Route = Route.Home, clock: () -> ZonedDateTime = ZonedDateTime::now) {
+fun App(
+    start: Route = Route.Home,
+    published: (Context) -> Documents? = Documents::of,
+    clock: () -> ZonedDateTime = ZonedDateTime::now,
+) {
     val context = LocalContext.current
     val contact = remember(context) { Contact(context) }
+    val documents = remember(context) { published(context) }
     var stack by rememberSaveable(stateSaver = listSaver({ it.map(Route::key) }, { it.map(::Route) })) {
         mutableStateOf(if (start == Route.Home) listOf(Route.Home) else listOf(Route.Home, start))
     }
@@ -98,7 +105,7 @@ fun App(start: Route = Route.Home, clock: () -> ZonedDateTime = ZonedDateTime::n
             ) { route ->
                 CompositionLocalProvider(LocalSharing provides this@SharedTransitionLayout, LocalPage provides this) {
                     pages.SaveableStateProvider(route.key) {
-                        Box(Modifier.fillMaxSize()) { Page(route, contact, clock, go, back) }
+                        Box(Modifier.fillMaxSize()) { Page(route, contact, documents, clock, go, back) }
                     }
                 }
             }
@@ -119,12 +126,20 @@ fun App(start: Route = Route.Home, clock: () -> ZonedDateTime = ZonedDateTime::n
 }
 
 @Composable
-private fun Page(route: Route, contact: Contact, clock: () -> ZonedDateTime, go: (Route) -> Unit, back: () -> Unit) {
+private fun Page(
+    route: Route,
+    contact: Contact,
+    documents: Documents?,
+    clock: () -> ZonedDateTime,
+    go: (Route) -> Unit,
+    back: () -> Unit,
+) {
     val service = route.service
     when {
         service != null -> ServicePage(serviceFor(service), contact, back, go)
         route.key.startsWith(Route.documents().key) -> DocumentsPage(route.papersFor, contact, back)
-        route == Route.Certificates -> CertificatesPage(certificates, back)
+        route == Route.Published && documents != null -> PublishedPage(documents.published, contact, back) { go(Route.Owner) }
+        route == Route.Owner && documents != null -> OwnerPage(documents, back)
         route == Route.Privacy -> PrivacyPage(contact, back)
         route == Route.Services -> ServicesPage(go)
         route == Route.Gst -> TabPage(stringResource(R.string.gst_title), stringResource(R.string.gst_summary)) {
@@ -132,7 +147,7 @@ private fun Page(route: Route, contact: Contact, clock: () -> ZonedDateTime, go:
         }
         route == Route.GstFromService -> SubPage(stringResource(R.string.gst_title), back) { GstCalculator() }
         route == Route.Contact -> ContactPage(contact, clock)
-        else -> HomePage(contact, go, clock)
+        else -> HomePage(contact, hasDocuments = documents != null, go, clock)
     }
 }
 

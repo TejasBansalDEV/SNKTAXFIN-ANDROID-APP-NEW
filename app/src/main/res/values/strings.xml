@@ -35,7 +35,7 @@
     <string name="home_documents">Send your papers</string>
     <string name="home_documents_note">Choose files on your phone and send them by email or WhatsApp.</string>
     <string name="home_about">Who you will speak to</string>
-    <string name="home_certificates">See certificates</string>
+    <string name="home_published">Certificates and documents</string>
     <string name="home_visit">Visit us</string>
     <string name="hours">Monday to Saturday</string>
     <string name="hours_value">%1$s to %2$s</string>
@@ -84,7 +84,8 @@
     <string name="contact_phone">Phone and WhatsApp</string>
     <string name="sunday">Sunday</string>
     <string name="closed">Closed</string>
-    <string name="no_browser">No browser found. The website is %1$s.</string>
+    <string name="no_viewer">No app on this phone can open %1$s.</string>
+    <string name="no_browser">No browser found. The address is %1$s.</string>
 
     <!-- Send your papers -->
     <string name="documents_send_these">Send these papers</string>
@@ -105,7 +106,7 @@
     <string name="documents_subject_about">Papers for SNK Tax Fin: %1$s</string>
     <string name="documents_message">%1$s\n\nMy name: </string>
     <string name="documents_how">How it works</string>
-    <string name="documents_private">This app does not upload or keep your files. You send them yourself, from your own email or WhatsApp.</string>
+    <string name="documents_private">This app does not upload or keep your papers. You send them yourself, from your own email or WhatsApp.</string>
     <string name="documents_how_email">Email opens ready for %1$s, with your files attached. Add your name and press Send.</string>
     <string name="documents_how_whatsapp">WhatsApp asks who to send to. Choose your chat with SNK Tax Fin, %1$s. If you have no chat yet, start one first.</string>
     <string name="documents_open_chat">Start a WhatsApp chat</string>
@@ -114,11 +115,51 @@
         <item quantity="other">%d files</item>
     </plurals>
 
-    <!-- Certificates -->
-    <string name="certificates_note">Signatures and personal numbers are hidden for safety.</string>
-    <string name="certificates_open">Look closer at %1$s</string>
-    <string name="certificates_zoom">Pinch or double-tap to look closer</string>
-    <string name="certificates_zoom_action">Zoom</string>
+    <!-- Certificates and documents -->
+    <string name="published">Certificates and documents</string>
+    <string name="published_loading">Loading…</string>
+    <string name="published_none">Nothing here yet.</string>
+    <string name="published_failed">These could not be loaded. Check your internet connection.</string>
+    <string name="published_offline">You are seeing the copies saved on this phone. Connect to the internet to see any changes.</string>
+    <string name="published_again">Try again</string>
+    <string name="published_open">Look closer</string>
+    <string name="published_details">%1$s, %2$s</string>
+    <string name="published_owner">For %1$s</string>
+    <string name="published_change">Add or change documents</string>
+    <string name="published_page">Page %1$d of %2$d</string>
+    <string name="published_before">Previous</string>
+    <string name="published_after">Next</string>
+    <string name="published_zoom">Pinch or double-tap to look closer</string>
+    <string name="published_zoom_action">Zoom</string>
+    <string name="published_cannot_show">This one cannot be shown here.</string>
+    <string name="published_elsewhere">Open in another app</string>
+
+    <!-- The owner's own page -->
+    <string name="owner_title">Owner\'s documents</string>
+    <string name="owner_intro">Only for %1$s. Sign in with the owner\'s key to add, rename, replace or delete the documents that clients see.</string>
+    <string name="owner_key">Owner\'s key</string>
+    <string name="owner_sign_in">Sign in</string>
+    <string name="owner_checking">Checking…</string>
+    <string name="owner_key_wrong">This key was not accepted. Check that you copied all of it.</string>
+    <string name="owner_no_connection">Could not connect. Check your internet connection and try again.</string>
+    <string name="owner_practice">Learn how it works</string>
+    <string name="owner_practice_note">Practise adding and changing documents without a key. It all stays on this phone and clients never see it.</string>
+    <string name="owner_practise">Practise</string>
+    <string name="owner_practising">You are practising. Nothing here is published.</string>
+    <string name="owner_stop_practising">Stop practising</string>
+    <string name="owner_public">Everyone with the app can see, save and share these. Never add Aadhaar, PAN, passport, bank details or a client\'s papers. Cover signatures and personal numbers on certificates first.</string>
+    <string name="owner_none">No documents yet.</string>
+    <string name="owner_add">Add documents</string>
+    <string name="owner_busy">Working… Keep this page open.</string>
+    <string name="owner_change">Change</string>
+    <string name="owner_name">Name clients see</string>
+    <string name="owner_save_name">Save name</string>
+    <string name="owner_replace">Replace file</string>
+    <string name="owner_delete">Delete</string>
+    <string name="owner_delete_sure">Yes, delete</string>
+    <string name="owner_too_large">A file larger than 100 MB cannot be added.</string>
+    <string name="owner_failed">That did not finish. The list shows what is published now. Please try again.</string>
+    <string name="owner_sign_out">Sign out on this phone</string>
     <string name="close">Close</string>
 
     <string name="disclaimer">Disclaimer</string>

@@ -41,15 +41,37 @@ Answer for what the app really does. If the app changes, check these again.
 |---|---|
 | Privacy policy | The link from step 1 |
 | Ads | No, the app has no ads |
-| App access | Everything is available without special access |
+| App access | Some parts are restricted. Add the instructions in the box below this table. No username or password is needed |
 | Content rating | Category "Utility, productivity, communication, or other". No to every question about violence, sex, drugs, gambling, users talking to each other, or sharing location |
 | Target audience | 18 and over |
-| Data safety | No, the app does not collect or share any of the listed data. It has no internet permission. Files are handed to the email or WhatsApp app only when the client chooses to, which Google does not count as sharing |
+| Data safety | Yes, the app collects data, because the owner can upload documents. See "Data safety answers" below |
 | Advertising ID | No |
 | Government apps | No, it is not made by or for a government |
 | Financial features | "My app doesn't provide any financial features" |
 | Health | No health features |
 | News | No |
+
+### App access instructions
+
+Paste this into the form:
+
+> Clients use the whole app without signing in. One page is only for the business owner, who publishes certificates and documents there. To review it without a login: on Home, tap "Certificates and documents", then "Add or change documents", then "Practise". This is the same page with every function working, but changes stay on the phone.
+
+### Data safety answers
+
+| Question | Answer |
+|---|---|
+| Does the app collect or share any of the required data types? | Yes. Only the owner's page does, but the form covers everyone who uses the app |
+| Is all of it encrypted in transit? | Yes |
+| Can people create an account in the app? | No. The owner's key is made outside the app |
+| Can people ask for their data to be deleted? | Yes, the owner deletes documents on the same page |
+| Data types | **Photos** and **Files and docs** |
+| For both: collected or shared? | Collected. Not shared: DBByte only stores them for us, and the owner chooses to publish them |
+| For both: processed only for a moment? | No, they are stored |
+| For both: required or optional? | Optional |
+| For both: why? | App functionality |
+
+Papers that clients send are not included. The app hands them to the client's own email or WhatsApp, and only when the client asks.
 
 ## 5. Store listing
 
@@ -75,7 +97,7 @@ If the personal account was created **after 13 November 2023**, Google first ask
 2. Add the testers' Google account emails and send them the link that Google shows. Ask 15 or more people, in case some leave. They must stay opted in for all 14 days.
 3. Ask them to really use the app and tell you what they think. Google asks about this when you apply.
 
-Release notes for the first version: `First version: services, papers to bring, sending papers, GST calculator, contact and directions.`
+Release notes for the first version: `First version: services, papers to bring, sending papers, certificates and documents, GST calculator, contact and directions.`
 
 ## Later updates
 

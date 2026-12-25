@@ -1,6 +1,6 @@
 # SNK Tax Fin for Android
 
-A simple information app about SNK Tax Fin, Ludhiana, the practice of Gopal Bansal, Advocate. It works offline, asks for no permissions and has no server.
+A simple information app about SNK Tax Fin, Ludhiana, the practice of Gopal Bansal, Advocate. Clients need no account. It works offline, apart from the documents page, which the owner fills from inside the app.
 
 **Status:** version 1.0.0 is complete except for the items under "Before release".
 
@@ -27,6 +27,7 @@ Everything is under `app/src/main/java/com/snktaxfin/app`.
 | `calculators/` | The GST maths, kept apart from the screens and tested on its own |
 | `content/` | The business facts and service text, office hours, and the ticked papers |
 | `actions/` | Handing over to the dialler, WhatsApp, email and maps |
+| `published/` | The owner's documents: what clients read, what the owner can change, and drawing pictures and PDFs |
 | `ui/` | The screens and moving between them |
 
 ## Changing the content
@@ -34,7 +35,7 @@ Everything is under `app/src/main/java/com/snktaxfin/app`.
 - **Phone, email, offices, hours, fee, qualifications and service text:** `content/BusinessContent.kt`
 - **Privacy and disclaimer:** `content/PrivacyText.kt` and `docs/privacy-policy.html`. A test checks that both say the same
 - **Button and label text:** `app/src/main/res/values/strings.xml`
-- **Certificates:** put the picture in `app/src/main/res/drawable-nodpi/`, then add a line to `certificates` in `BusinessContent.kt`, for example `Certificate("LL.B", R.drawable.certificate_llb)`. The "See certificates" button appears on Home as soon as there is one
+- **Certificates and other documents:** the owner adds them inside the app, with no app update. See [`OWNER-DOCUMENTS.md`](OWNER-DOCUMENTS.md)
 
 **No loans, insurance, investments or other financial products.** Google Play accepts those only from organisation accounts, and this app is published from a personal one. A test fails if such wording comes back.
 
@@ -43,10 +44,9 @@ For every update that goes to Google Play, raise `versionCode` in `app/build.gra
 ## Before release
 
 - [ ] Gopal Bansal approves all wording, and checks it against the Bar Council of India's limits on what an advocate may publish
+- [ ] The public address of the owner's documents is filled in, and the owner has a key of their own (`OWNER-DOCUMENTS.md`)
 - [ ] The privacy policy is online, because Google Play asks for the link
-- [ ] The app is tried on a real phone: calls, WhatsApp, email with files, and directions
-
-Certificates can come in a later update. Hide signatures and personal numbers in the picture itself and write "SNK Tax Fin" across it. Never add Aadhaar, PAN or other identity proofs.
+- [ ] The app is tried on a real phone: calls, WhatsApp, email with files, directions, and adding and opening documents
 
 ## Publishing on Google Play
 

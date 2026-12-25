@@ -1,0 +1,91 @@
+package com.snktaxfin.app.published
+
+import android.content.Context
+import com.snktaxfin.app.content.Business
+import java.io.File
+import java.io.IOException
+import java.util.UUID
+
+/** What the owner can do once signed in. Each change is on every client's phone the next time the page is opened. */
+class OwnerDocuments(private val storage: Storage, val practice: Boolean, private val scratch: File) {
+
+    @Throws(IOException::class)
+    fun list(): List<PublishedFile> = storage.read(INDEX)?.let { readIndex(it.decodeToString()) }.orEmpty()
+
+    @Throws(IOException::class)
+    fun add(file: ReadyFile) {
+        val new = upload(file, file.title)
+        change(new.file) { it + new }
+    }
+
+    /** Keeps the title and the place in the list. */
+    @Throws(IOException::class)
+    fun replace(old: PublishedFile, file: ReadyFile) {
+        val new = upload(file, old.title)
+        change(new.file) { files -> files.map { if (it.file == old.file) new else it } }
+        storage.delete(old.file)
+    }
+
+    @Throws(IOException::class)
+    fun rename(file: PublishedFile, title: String) = change { files -> files.map { if (it.file == file.file) it.copy(title = title) else it } }
+
+    /** Off the list first, so that clients are never offered a file that has gone. */
+    @Throws(IOException::class)
+    fun remove(file: PublishedFile) {
+        change { files -> files.filter { it.file != file.file } }
+        storage.delete(file.file)
+    }
+
+    private fun upload(file: ReadyFile, title: String): PublishedFile {
+        val new = PublishedFile("${UUID.randomUUID()}.${file.ending}", title, file.content.length())
+        storage.write(new.file, file.type, file.content)
+        return new
+    }
+
+    /** If the list cannot be saved, [uploaded] would be a file that nobody can see or delete, so it is taken away again. */
+    private fun change(uploaded: String? = null, edit: (List<PublishedFile>) -> List<PublishedFile>) {
+        val list = File.createTempFile("list", null, scratch.apply { mkdirs() })
+        try {
+            list.writeText(writeIndex(edit(list())))
+            storage.write(INDEX, "application/json", list)
+        } catch (e: IOException) {
+            if (uploaded != null) runCatching { storage.delete(uploaded) }
+            throw e
+        } finally {
+            list.delete()
+        }
+    }
+}
+
+/** The documents page and the owner's way into it. */
+class Documents(private val folder: File, address: String, private val server: String = "https://api.dbbyte.com") {
+    val published = PublishedDocuments(File(folder, "published"), address)
+    val scratch = File(folder, "owner")
+
+    /** Only on the owner's phone, in the app's private storage, which is never backed up. */
+    private val key = File(folder, "owner-key")
+
+    /** Null until the owner has signed in on this phone. */
+    fun owner(): OwnerDocuments? = if (key.exists()) OwnerDocuments(Dbbyte(key.readText(), server), practice = false, scratch) else null
+
+    @Throws(IOException::class)
+    fun signIn(typed: String): OwnerDocuments {
+        val storage = Dbbyte(typed, server)
+        storage.check()
+        folder.mkdirs()
+        key.writeText(typed)
+        return OwnerDocuments(storage, practice = false, scratch)
+    }
+
+    fun signOut() {
+        key.delete()
+    }
+
+    fun practise() = OwnerDocuments(PracticeStorage(File(folder, "practice").apply { mkdirs() }), practice = true, scratch)
+
+    companion object {
+        /** Null until the public address is known, and then the app does not offer the page at all. */
+        fun of(context: Context): Documents? =
+            if (Business.DOCUMENTS_ADDRESS.isEmpty()) null else Documents(context.filesDir, Business.DOCUMENTS_ADDRESS)
+    }
+}

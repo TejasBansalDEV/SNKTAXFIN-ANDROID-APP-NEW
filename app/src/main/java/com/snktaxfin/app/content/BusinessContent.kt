@@ -1,6 +1,5 @@
 package com.snktaxfin.app.content
 
-import androidx.annotation.DrawableRes
 import com.snktaxfin.app.sheets.Mark
 import java.time.DayOfWeek
 import java.time.LocalTime
@@ -24,6 +23,13 @@ object Business {
     const val PHONE_SHOWN = "94635 80756"
     const val EMAIL = "snktaxfin@gmail.com"
 
+    /**
+     * Where the owner's certificates and other documents are kept at dbbyte.com. The address is public and ends in a
+     * slash. While it is empty the app does not offer the page. See OWNER-DOCUMENTS.md.
+     */
+    const val DOCUMENTS_BUCKET = "snktaxfin-documents"
+    const val DOCUMENTS_ADDRESS = ""
+
     const val CONSULTATION_FEE = 2_500L
 
     val offices = listOf(
@@ -35,19 +41,6 @@ object Business {
     val opens: LocalTime = LocalTime.of(9, 0)
     val closes: LocalTime = LocalTime.of(19, 0)
 }
-
-/**
- * Professional certificates only. Never add Aadhaar, PAN or any other identity proof: anything in the app can be
- * copied by anyone who downloads it. Before adding a [scan], hide signatures and personal numbers in the picture
- * and write "SNK Tax Fin" across it.
- */
-data class Certificate(val name: String, @DrawableRes val scan: Int)
-
-/**
- * While this is empty, Home lists the qualifications and offers no certificates page. Waiting for scans of: Bar
- * Council enrolment, LL.B, MA (Economics), CS (Executive) and NISM.
- */
-val certificates = listOf<Certificate>()
 
 /** Where to check what the government itself says. */
 data class OfficialSite(val name: String, val address: String)

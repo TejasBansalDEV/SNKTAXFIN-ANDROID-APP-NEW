@@ -9,14 +9,21 @@ val privacyText = listOf(
         "This is the privacy policy of the ${Business.NAME} app for Android. ${Business.NAME} is the practice of ${Business.OWNER}, " +
         "Advocate, in Ludhiana. Last updated on 25 December 2026.",
     "What this app collects" to
-        "Nothing. There is no account, no tracking and no advertising. The app cannot use the internet by itself.",
+        "Nothing from clients. There is no client account, no tracking and no advertising.",
+    "When the app uses the internet" to
+        "Only for the certificates and other documents that ${Business.OWNER} publishes. They are kept by DBByte (dbbyte.com), a " +
+        "file storage company, which can see your phone's internet address when you open them. We do not see who opens them. " +
+        "Copies are saved on your phone so that you can see them again offline, and go when you remove the app.",
+    "The owner's page" to
+        "${Business.OWNER} can sign in to add, change and delete these documents. Only files chosen there are uploaded, over an " +
+        "encrypted connection, and they are public. They stay until they are deleted on that page.",
     "What stays on your phone" to
         "The papers you tick on a service page. They are saved on this phone only. They go when you untick them or remove the app.",
     "When you contact us" to
         "The buttons open your own phone, WhatsApp, email, maps or browser app. Those apps have their own privacy policies. " +
         "We receive only what you choose to send.",
     "When you send papers" to
-        "This app does not upload or keep your files. It hands them to the email or WhatsApp app you pick, and you press Send there.",
+        "This app does not upload or keep the papers you send us. It hands them to the email or WhatsApp app you pick, and you press Send there.",
     "Papers you have sent us" to
         "They reach us through your email or WhatsApp, not through this app. To ask how long we keep them, or to have them " +
         "corrected or deleted, write to ${Business.EMAIL} or call ${Business.PHONE_SHOWN}.",

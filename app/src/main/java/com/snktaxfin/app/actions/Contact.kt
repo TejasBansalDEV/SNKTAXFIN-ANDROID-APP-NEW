@@ -5,12 +5,15 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.webkit.MimeTypeMap
 import android.widget.Toast
 import androidx.annotation.StringRes
+import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import com.snktaxfin.app.R
 import com.snktaxfin.app.content.Business
 import com.snktaxfin.app.content.Office
+import java.io.File
 
 /**
  * Hands over to the phone's own apps. Nothing is sent from here: the client always presses the final button
@@ -37,6 +40,17 @@ class Contact(private val context: Context) {
     )
 
     fun website(address: String) = open(Intent(Intent.ACTION_VIEW, "https://$address".toUri()), R.string.no_browser, address)
+
+    /** Opens a published document in whichever app on the phone can show it. */
+    fun view(file: File) = open(
+        Intent(Intent.ACTION_VIEW)
+            .setDataAndType(
+                FileProvider.getUriForFile(context, "${context.packageName}.files", file),
+                MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension) ?: "application/octet-stream",
+            )
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
+        R.string.no_viewer, file.name,
+    )
 
     /** Opens an email to SNK with [files] attached. The client still has to press Send. */
     fun emailFiles(files: List<Uri>, subject: String, message: String) = open(

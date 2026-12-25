@@ -119,6 +119,8 @@ class DocumentsTest {
         compose.onNodeWithText("2 files").assertExists()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithText("2 files").assertExists()
+        // Names are read again in the background.
+        compose.waitUntil(5_000) { runCatching { compose.onNodeWithText("bills.pdf").assertExists() }.isSuccess }
         compose.onNodeWithContentDescription("Remove bills.pdf").performScrollTo().performClick()
         compose.onNodeWithText("1 file").assertExists()
         compose.onNodeWithContentDescription("Remove photo.jpg").performScrollTo().performClick()

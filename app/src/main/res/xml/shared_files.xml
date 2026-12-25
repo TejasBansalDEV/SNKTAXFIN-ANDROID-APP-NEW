@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Only a published document that the client chose to open in another app. -->
+    <files-path name="documents" path="published/open/" />
+</paths>
