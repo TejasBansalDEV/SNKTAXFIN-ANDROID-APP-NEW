@@ -28,8 +28,10 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.snktaxfin.app.R
 import com.snktaxfin.app.design.Motion
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.SnkType
@@ -42,9 +44,9 @@ fun PaperPile(papers: List<String>, ready: Set<String>, onToggle: (String) -> Un
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.x6)) {
             Pile(papers.map { it in ready }, Modifier.size(width = 132.dp, height = 116.dp))
             Column(Modifier.weight(1f)) {
-                Text("${ready.size} of ${papers.size}", style = SnkType.title, color = Snk.colors.ink)
+                Text(stringResource(R.string.papers_count, ready.size, papers.size), style = SnkType.title, color = Snk.colors.ink)
                 Text(
-                    if (ready.size == papers.size) "All papers ready" else "papers ready",
+                    stringResource(if (ready.size == papers.size) R.string.papers_all_ready else R.string.papers_ready),
                     style = SnkType.body,
                     color = Snk.colors.inkSoft,
                 )

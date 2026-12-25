@@ -1,0 +1,131 @@
+package com.snktaxfin.app.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.snktaxfin.app.R
+import com.snktaxfin.app.actions.Contact
+import com.snktaxfin.app.content.serviceFor
+import com.snktaxfin.app.design.Motion
+import com.snktaxfin.app.design.Snk
+import com.snktaxfin.app.sheets.Mark
+import com.snktaxfin.app.sheets.TabBar
+import com.snktaxfin.app.sheets.TabItem
+import java.time.ZonedDateTime
+
+/** A place in the app, written as text so it survives the phone closing the app in the background. */
+@JvmInline
+value class Route(val key: String) {
+    val service: Mark? get() = key.removePrefix(SERVICE).takeIf { key.startsWith(SERVICE) }?.let(Mark::valueOf)
+    val notBuilt: String? get() = key.removePrefix(NOT_BUILT).takeIf { key.startsWith(NOT_BUILT) }
+
+    companion object {
+        private const val SERVICE = "service/"
+        private const val NOT_BUILT = "next/"
+        val Home = Route("home")
+        val Services = Route("services")
+        val Tools = Route("tools")
+        val Contact = Route("contact")
+        val tabs = listOf(Home, Services, Tools, Contact)
+        fun service(mark: Mark) = Route(SERVICE + mark.name)
+        fun notBuilt(name: String) = Route(NOT_BUILT + name)
+    }
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+fun App(start: Route = Route.Home, clock: () -> ZonedDateTime = ZonedDateTime::now) {
+    val context = LocalContext.current
+    val contact = remember(context) { Contact(context) }
+    var stack by rememberSaveable(stateSaver = listSaver({ it.map(Route::key) }, { it.map(::Route) })) {
+        mutableStateOf(if (start == Route.Home) listOf(Route.Home) else listOf(Route.Home, start))
+    }
+    val here = stack.last()
+    val go = { to: Route -> stack = if (to in Route.tabs) listOf(Route.Home, to).distinct() else stack + to }
+    val back = { stack = stack.dropLast(1) }
+    BackHandler(enabled = stack.size > 1, onBack = back)
+
+    val pages = rememberSaveableStateHolder()
+    Column(Modifier.fillMaxSize().background(Snk.colors.paper)) {
+        SharedTransitionLayout(Modifier.weight(1f)) {
+            AnimatedContent(
+                targetState = here,
+                transitionSpec = {
+                    (fadeIn(tween(220, delayMillis = 60)) + slideInVertically(Motion.sheet()) { it / 24 })
+                        .togetherWith(fadeOut(tween(120)))
+                },
+                label = "page",
+            ) { route ->
+                CompositionLocalProvider(LocalSharing provides this@SharedTransitionLayout, LocalPage provides this) {
+                    pages.SaveableStateProvider(route.key) {
+                        Box(Modifier.fillMaxSize()) { Page(route, contact, clock, go, back) }
+                    }
+                }
+            }
+        }
+        if (here in Route.tabs) {
+            TabBar(
+                tabs = listOf(
+                    TabItem(Mark.HomeTab, stringResource(R.string.tab_home)),
+                    TabItem(Mark.ServicesTab, stringResource(R.string.tab_services)),
+                    TabItem(Mark.ToolsTab, stringResource(R.string.tab_tools)),
+                    TabItem(Mark.ContactTab, stringResource(R.string.tab_contact)),
+                ),
+                selected = Route.tabs.indexOf(here),
+                onSelect = { if (Route.tabs[it] != here) go(Route.tabs[it]) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun Page(route: Route, contact: Contact, clock: () -> ZonedDateTime, go: (Route) -> Unit, back: () -> Unit) {
+    val service = route.service
+    val notBuilt = route.notBuilt
+    when {
+        service != null -> ServicePage(serviceFor(service), contact, back, openEmi = { go(Route.Tools) })
+        notBuilt != null -> NotBuiltYet(notBuilt, back)
+        route == Route.Tools -> EmiPage()
+        route == Route.Services -> NotBuiltYet(stringResource(R.string.tab_services))
+        route == Route.Contact -> NotBuiltYet(stringResource(R.string.tab_contact))
+        else -> HomePage(contact, go, clock)
+    }
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+private val LocalSharing = compositionLocalOf<SharedTransitionScope?> { null }
+private val LocalPage = compositionLocalOf<AnimatedVisibilityScope?> { null }
+
+/** Lets a mark travel from the place it was tapped to its place on the next page. */
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+fun Modifier.travels(mark: Mark): Modifier {
+    val sharing = LocalSharing.current ?: return this
+    val page = LocalPage.current ?: return this
+    return with(sharing) { this@travels.sharedElement(rememberSharedContentState(mark), page) }
+}

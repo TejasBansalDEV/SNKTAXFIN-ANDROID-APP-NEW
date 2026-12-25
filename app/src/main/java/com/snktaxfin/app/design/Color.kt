@@ -21,6 +21,8 @@ data class SnkColors(
     val overlap: Color,
     val onOverlap: Color,
     val line: Color,
+    /** Outline of things you can edit, and tabs that are not selected. Strong enough to see on its own. */
+    val fieldLine: Color,
     val isDark: Boolean,
 )
 
@@ -35,6 +37,7 @@ val LightColors = SnkColors(
     overlap = Color(0xFF35103D),
     onOverlap = Color(0xFFFFFFFF),
     line = Color(0xFFE9E1EB),
+    fieldLine = Color(0xFF9A87A0),
     isDark = false,
 )
 
@@ -45,9 +48,10 @@ val DarkColors = SnkColors(
     coral = Color(0xFFFF7A6D),
     aqua = Color(0xFF4FD3DA),
     coralWash = Color(0xFF431A2F),
-    aquaWash = Color(0xFF243140),
+    aquaWash = Color(0xFF0E383B),
     overlap = Color(0xFFFFF3EE),
     onOverlap = Color(0xFF1C0822),
     line = Color(0xFF41264A),
+    fieldLine = Color(0xFF8D7595),
     isDark = true,
 )

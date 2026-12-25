@@ -16,10 +16,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.snktaxfin.app.R
 import com.snktaxfin.app.calculators.EmiResult
 import com.snktaxfin.app.calculators.rupees
 import com.snktaxfin.app.design.Motion
+import com.snktaxfin.app.design.Pair
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.SnkType
 import com.snktaxfin.app.design.Space
@@ -27,10 +31,11 @@ import java.math.BigDecimal
 
 /**
  * The loan is one sheet and its interest is another, laid on top from the same left edge. Both use one scale,
- * so the length of the plum is exactly how much of the loan again you pay as interest.
+ * so the length of the plum is exactly how much of the loan again you pay as interest. When [current] is false
+ * the sheets fade and the amounts are hidden, because they no longer match what has been typed.
  */
 @Composable
-fun LoanSheets(principal: BigDecimal, result: EmiResult, modifier: Modifier = Modifier) {
+fun LoanSheets(principal: BigDecimal, result: EmiResult, modifier: Modifier = Modifier, current: Boolean = true) {
     val colors = Snk.colors
     val loan = principal.toFloat()
     val interest = result.totalInterest.toFloat()
@@ -39,7 +44,7 @@ fun LoanSheets(principal: BigDecimal, result: EmiResult, modifier: Modifier = Mo
     val interestWidth by animateFloatAsState(interest / longest, Motion.figure(), label = "interest")
 
     Column(modifier.fillMaxWidth()) {
-        Canvas(Modifier.fillMaxWidth().height(132.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(132.dp).graphicsLayer { alpha = if (current) 1f else 0.25f }) {
             val r = Space.corner.toPx()
             val step = size.height * 0.36f
             overprint(
@@ -48,10 +53,12 @@ fun LoanSheets(principal: BigDecimal, result: EmiResult, modifier: Modifier = Mo
                 colors,
             )
         }
-        Row(Modifier.fillMaxWidth().padding(top = Space.x4)) {
-            Amount(colors.coral, "Loan", rupees(principal), Modifier.weight(1f))
-            Amount(colors.aqua, "Interest", rupees(result.totalInterest), Modifier.weight(1f))
-        }
+        Pair(
+            Space.x3,
+            Modifier.padding(top = Space.x4),
+            first = { Amount(colors.coral, stringResource(R.string.emi_loan), if (current) rupees(principal) else "–", it) },
+            second = { Amount(colors.aqua, stringResource(R.string.emi_interest), if (current) rupees(result.totalInterest) else "–", it) },
+        )
     }
 }
 
@@ -63,7 +70,7 @@ private fun Amount(sheet: Color, name: String, amount: String, modifier: Modifie
         }
         Column(horizontalAlignment = Alignment.Start) {
             Text(name, style = SnkType.small, color = Snk.colors.inkSoft)
-            Text(amount, style = SnkType.figure, color = Snk.colors.ink)
+            RollingFigure(amount, SnkType.figure)
         }
     }
 }

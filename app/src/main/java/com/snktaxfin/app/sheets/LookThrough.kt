@@ -1,7 +1,6 @@
 package com.snktaxfin.app.sheets
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,17 +29,16 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
+import com.snktaxfin.app.R
 import com.snktaxfin.app.design.Motion
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.SnkType
@@ -133,7 +130,6 @@ fun LookThrough(
 
 @Composable
 private fun Tab(open: Boolean, pull: () -> Float, onClick: () -> Unit) {
-    val ink = Snk.colors.ink
     Row(
         Modifier
             .fillMaxWidth()
@@ -142,15 +138,8 @@ private fun Tab(open: Boolean, pull: () -> Float, onClick: () -> Unit) {
             .padding(horizontal = Space.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(if (open) "Hide the working" else "See the working", Modifier.weight(1f), style = SnkType.label, color = ink)
-        Canvas(Modifier.size(20.dp).graphicsLayer { rotationZ = 180f * pull() }) {
-            val arrow = Path().apply {
-                moveTo(size.width * .18f, size.height * .36f)
-                lineTo(size.width * .5f, size.height * .68f)
-                lineTo(size.width * .82f, size.height * .36f)
-            }
-            drawPath(arrow, ink, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-        }
+        Text(stringResource(if (open) R.string.hide_working else R.string.see_working), Modifier.weight(1f), style = SnkType.label, color = Snk.colors.ink)
+        Arrow(degrees = { 90f + 180f * pull() })
     }
 }
 

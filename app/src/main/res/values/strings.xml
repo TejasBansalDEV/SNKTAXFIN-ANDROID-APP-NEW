@@ -1,4 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SNK Tax Fin</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_services">Services</string>
+    <string name="tab_tools">Tools</string>
+    <string name="tab_contact">Contact</string>
+
+    <!-- Actions -->
+    <string name="call">Call SNK Tax Fin</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="email">Email</string>
+    <string name="directions">Directions</string>
+    <string name="directions_to">Directions to %1$s</string>
+    <string name="back">Back</string>
+    <string name="ask_whatsapp">Ask on WhatsApp</string>
+    <string name="message_general">Hello, I would like to speak with SNK Tax Fin.</string>
+    <string name="message_service">Hello, I would like to ask about: %1$s.</string>
+    <string name="email_subject">Question for SNK Tax Fin</string>
+    <string name="no_phone_app">This phone cannot make calls. The number is %1$s.</string>
+    <string name="no_whatsapp">WhatsApp could not be opened. The number is %1$s.</string>
+    <string name="no_email_app">No email app found. The address is %1$s.</string>
+    <string name="no_maps_app">No maps app found. The address is %1$s.</string>
+
+    <!-- Home -->
+    <string name="home_headline">Tax, legal and financial help in Ludhiana</string>
+    <string name="open_until">Open now, until %1$s</string>
+    <string name="opens_today">Closed now. Opens today at %1$s</string>
+    <string name="opens_tomorrow">Closed now. Opens tomorrow at %1$s</string>
+    <string name="opens_on">Closed now. Opens %1$s at %2$s</string>
+    <string name="home_services">What do you need help with?</string>
+    <string name="home_with">With %1$s, %2$s</string>
+    <string name="home_calculators">Calculators</string>
+    <string name="home_documents">Send your papers</string>
+    <string name="home_documents_note">Choose files on your phone and send them by email or WhatsApp.</string>
+    <string name="home_about">Who you will speak to</string>
+    <string name="home_certificates">See certificates</string>
+    <string name="home_visit">Visit us</string>
+    <string name="hours">Monday to Saturday</string>
+    <string name="hours_value">%1$s to %2$s</string>
+    <string name="fee">Consultation fee</string>
+    <string name="call_first">Please call before you visit, as hours can change on holidays.</string>
+    <string name="privacy">Privacy and disclaimer</string>
+
+    <!-- Service page -->
+    <string name="helps_with">What we help with</string>
+    <string name="papers_to_bring">Papers to bring</string>
+    <string name="papers_note">Tick what you have. Your list stays on this phone. Your case may need other papers, so ask us if you are not sure.</string>
+    <string name="papers_count">%1$d of %2$d</string>
+    <string name="papers_ready">papers ready</string>
+    <string name="papers_all_ready">All papers ready</string>
+    <string name="good_to_know">Good to know</string>
+    <string name="open_emi">Work out an EMI</string>
+
+    <!-- Look through -->
+    <string name="see_working">See the working</string>
+    <string name="hide_working">Hide the working</string>
+
+    <!-- EMI calculator -->
+    <string name="emi_title">EMI calculator</string>
+    <string name="emi_monthly">Monthly EMI</string>
+    <string name="emi_missing">Check the entries below</string>
+    <string name="emi_loan">Loan</string>
+    <string name="emi_interest">Interest</string>
+    <string name="emi_amount">Loan amount</string>
+    <string name="emi_rate">Yearly interest</string>
+    <string name="emi_period">Loan period</string>
+    <string name="emi_months">months</string>
+    <string name="emi_amount_error">Enter ₹1,000 to ₹100 crore</string>
+    <string name="emi_rate_error">Enter 0 to 50 percent</string>
+    <string name="emi_period_error">Enter 1 to 480 months</string>
+    <string name="emi_total">Total you pay</string>
+    <string name="emi_monthly_rate">Interest rate a month</string>
+    <string name="emi_formula_title">How it is worked out</string>
+    <string name="emi_formula">EMI = P × r × (1 + r)ⁿ ÷ ((1 + r)ⁿ − 1)</string>
+    <string name="emi_formula_key">P is the loan, r is the monthly rate and n is the number of months. The rate is assumed to stay the same, with interest charged on what is still owed.</string>
+    <string name="emi_estimate">Estimate only. This is not a loan offer or approval. Your lender’s figure can differ because of fees, dates and rounding.</string>
+    <plurals name="years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+
+    <!-- Only until every screen exists -->
+    <string name="not_built_title">Not built yet</string>
+    <string name="not_built_note">%1$s comes in the next step, once the look of the first screens is approved.</string>
 </resources>

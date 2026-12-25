@@ -43,6 +43,8 @@ object SnkType {
     val label = style(size = 16, line = 22, weight = 600, width = 102f)
     val small = style(size = 14, line = 20, weight = 450, width = 100f)
 
+    val tab = style(size = 13, line = 17, weight = 600, width = 100f)
+
     /** Money. "tnum" keeps every digit the same width, so amounts line up and do not jitter as they roll. */
     val figureLarge = style(size = 46, line = 50, weight = 680, width = 108f, tracking = -0.02f, features = "tnum")
     val figure = style(size = 19, line = 25, weight = 600, width = 100f, features = "tnum")
