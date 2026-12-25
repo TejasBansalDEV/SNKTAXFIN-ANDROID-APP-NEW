@@ -1,5 +1,6 @@
 package com.snktaxfin.app.content
 
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -23,4 +24,11 @@ class BusinessContentTest {
         listOf("Insurance", "Loans", "Investments").forEach { name ->
             assertTrue(name, !services.first { it.name == name }.note.isNullOrBlank())
         }
+
+    @Test fun `website privacy page says the same as the app`() {
+        val page = File("../docs/privacy-policy.html").readText().replace("&#x27;", "'")
+        (privacyText + disclaimerText).forEach { (title, body) ->
+            assertTrue(title, "<h2>$title</h2>" in page && "<p>$body</p>" in page)
+        }
+    }
 }

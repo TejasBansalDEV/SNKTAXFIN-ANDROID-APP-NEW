@@ -1,5 +1,6 @@
 package com.snktaxfin.app.content
 
+import androidx.annotation.DrawableRes
 import com.snktaxfin.app.sheets.Mark
 import java.time.DayOfWeek
 import java.time.LocalTime
@@ -19,6 +20,7 @@ object Business {
     const val PHONE = "919463580756"
     const val PHONE_SHOWN = "94635 80756"
     const val EMAIL = "snktaxfin@gmail.com"
+    const val WEBSITE = "snktaxfin.com"
 
     const val CONSULTATION_FEE = 2_500L
 
@@ -32,9 +34,22 @@ object Business {
     val closes: LocalTime = LocalTime.of(19, 0)
 }
 
-data class Office(val name: String, val address: String)
+/**
+ * Professional certificates only. Never add Aadhaar, PAN or any other identity proof: anything in the app can be
+ * copied by anyone who downloads it. Before adding a [scan], hide signatures and personal numbers in the picture
+ * and write "SNK Tax Fin" across it. Without a scan, a clearly marked sample is shown.
+ */
+data class Certificate(val name: String, @DrawableRes val scan: Int? = null)
 
-enum class Tool { Emi }
+val certificates = listOf(
+    Certificate("Bar Council enrolment"),
+    Certificate("LL.B"),
+    Certificate("MA (Economics)"),
+    Certificate("CS (Executive)"),
+    Certificate("NISM"),
+)
+
+data class Office(val name: String, val address: String)
 
 /** One service page. [note] is for anything a client must not misunderstand. */
 data class Service(
@@ -45,7 +60,7 @@ data class Service(
     val papers: List<String>,
     val note: String? = null,
     val showsFee: Boolean = false,
-    val tool: Tool? = null,
+    val calculators: List<Calculator> = emptyList(),
 )
 
 val services = listOf(
@@ -64,6 +79,7 @@ val services = listOf(
         "Registration, returns and advice for your business.",
         listOf("New GST registration", "GST return filing", "Advice on following GST rules"),
         listOf("PAN card", "Aadhaar card", "Photograph", "Proof of business address", "Bank statement or cancelled cheque", "Sales and purchase bills"),
+        calculators = listOf(Calculator.Gst),
     ),
     Service(
         Mark.Company, "Company and ROC",
@@ -91,7 +107,7 @@ val services = listOf(
         listOf("Understanding EMI and total interest", "Preparing papers for a loan application"),
         listOf("PAN card", "Aadhaar card", "Salary slips or income tax returns", "Bank statements", "Property papers, for a home loan"),
         note = "The bank or lender decides on every loan. Approval is never guaranteed.",
-        tool = Tool.Emi,
+        calculators = listOf(Calculator.Emi, Calculator.Eligibility),
     ),
     Service(
         Mark.Investments, "Investments",
@@ -99,6 +115,7 @@ val services = listOf(
         listOf("Understanding tax on investments", "Keeping the right records for your return"),
         listOf("PAN card", "Aadhaar card", "Bank details", "Statements of current investments"),
         note = "Investments can lose value. Read all scheme documents before you invest.",
+        calculators = listOf(Calculator.Sip, Calculator.FixedDeposit),
     ),
 )
 

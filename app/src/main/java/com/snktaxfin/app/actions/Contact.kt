@@ -1,6 +1,7 @@
 package com.snktaxfin.app.actions
 
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -35,11 +36,54 @@ class Contact(private val context: Context) {
         R.string.no_maps_app, office.address,
     )
 
+    fun website() = open(Intent(Intent.ACTION_VIEW, "https://${Business.WEBSITE}".toUri()), R.string.no_browser, Business.WEBSITE)
+
+    /** Opens an email to SNK with [files] attached. The client still has to press Send. */
+    fun emailFiles(files: List<Uri>, subject: String, message: String) = open(
+        withFiles(files, message).apply {
+            putExtra(Intent.EXTRA_EMAIL, arrayOf(Business.EMAIL))
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            // Offers email apps only, not every app that can receive a file.
+            selector = Intent(Intent.ACTION_SENDTO, "mailto:".toUri())
+        },
+        R.string.no_email_app, Business.EMAIL,
+    )
+
+    /** Opens WhatsApp, or WhatsApp Business, with [files]. The client then picks the chat, which no app can do for them. */
+    fun whatsAppFiles(files: List<Uri>, message: String) {
+        val missing = WHATSAPP.none { app ->
+            runCatching { context.startActivity(withFiles(files, message).setPackage(app)) }.isSuccess
+        }
+        if (missing) tell(R.string.no_whatsapp, Business.PHONE_SHOWN)
+    }
+
+    private fun withFiles(files: List<Uri>, message: String): Intent {
+        val several = files.size > 1
+        return Intent(if (several) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).apply {
+            type = files.map { context.contentResolver.getType(it) }.distinct().singleOrNull() ?: "*/*"
+            putExtra(Intent.EXTRA_TEXT, message)
+            if (several) putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(files)) else putExtra(Intent.EXTRA_STREAM, files.first())
+            // Lets the chosen app read these files, and nothing else.
+            clipData = ClipData.newRawUri(null, files.first()).apply { files.drop(1).forEach { addItem(ClipData.Item(it)) } }
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    }
+
     private fun open(intent: Intent, @StringRes missing: Int, detail: String) {
         try {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, context.getString(missing, detail), Toast.LENGTH_LONG).show()
+            tell(missing, detail)
+        } catch (_: SecurityException) {
+            // The phone took back our access to a chosen file, for example after it was moved.
+            tell(R.string.files_gone)
         }
+    }
+
+    private fun tell(@StringRes what: Int, vararg detail: String) =
+        Toast.makeText(context, context.getString(what, *detail), Toast.LENGTH_LONG).show()
+
+    private companion object {
+        val WHATSAPP = listOf("com.whatsapp", "com.whatsapp.w4b")
     }
 }

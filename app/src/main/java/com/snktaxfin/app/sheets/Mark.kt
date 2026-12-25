@@ -42,6 +42,21 @@ enum class Mark(val coral: Path, val aqua: Path) {
     /** A paper going into a file. */
     Documents(block(14, 6, 64, 66), block(4, 42, 84, 88)),
 
+    /** Calculators: a loan and its interest, */
+    Emi(block(4, 14, 88, 56), block(4, 38, 58, 88)),
+
+    /** a loan that fits under a limit, */
+    Eligibility(disc(46, 56, 32), block(4, 8, 88, 42)),
+
+    /** a percent sign, */
+    Percent(both(disc(26, 28, 22), disc(66, 66, 22)), wedge(54 to 6, 84 to 6, 38 to 88, 8 to 88)),
+
+    /** small steps under a rising line, */
+    Sip(both(block(4, 60, 28, 88), block(33, 38, 57, 88), block(62, 14, 86, 88)), wedge(4 to 88, 88 to 88, 88 to 28)),
+
+    /** and a coin put away in a box. */
+    Deposit(block(4, 42, 84, 88), disc(44, 34, 28)),
+
     /** Tabs: the S of the logo, two sheets, a plus sign, and two people talking. */
     HomeTab(letterS(Tint.Coral), letterS(Tint.Aqua)),
     ServicesTab(block(4, 8, 62, 66), block(30, 32, 88, 90)),
@@ -88,6 +103,8 @@ private const val CORNER = 5f
 
 private fun block(l: Int, t: Int, r: Int, b: Int) =
     sheetPath(Rect(l.toFloat(), t.toFloat(), r.toFloat(), b.toFloat()), CORNER)
+
+private fun both(vararg shapes: Path) = shapes.toList().joined()
 
 private fun around(x: Int, y: Int, r: Int) = Rect(Offset(x.toFloat(), y.toFloat()), r.toFloat())
 

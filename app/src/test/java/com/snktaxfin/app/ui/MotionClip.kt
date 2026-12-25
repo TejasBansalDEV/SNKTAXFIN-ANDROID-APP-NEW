@@ -33,7 +33,7 @@ class MotionClip {
     @get:Rule val compose = createComposeRule()
 
     private var frame = 0
-    private val folder = File("build/motion")
+    private lateinit var folder: File
 
     private fun film(millis: Int) = repeat(millis / 32) {
         compose.mainClock.advanceTimeBy(32)
@@ -50,13 +50,40 @@ class MotionClip {
 
     private fun tap(text: String) = compose.onNodeWithText(text).performSemanticsAction(SemanticsActions.OnClick)
 
-    @Test fun tour() {
+    private fun start(name: String) {
         assumeTrue(System.getProperty("snk.motionClip") == "true")
-        folder.deleteRecursively()
-        folder.mkdirs()
+        folder = File("build/motion/$name").apply { deleteRecursively(); mkdirs() }
         compose.mainClock.autoAdvance = false
         val monday = ZonedDateTime.of(2026, 12, 21, 11, 0, 0, 0, INDIA)
         compose.setContent { SnkTheme(dark = false) { App(clock = { monday }) } }
+    }
+
+    @Test fun restOfTheApp() {
+        start("rest")
+        film(1500)
+        scroll(420)
+        tap("Services")
+        film(1500)
+        tap("Contact")
+        film(1100)
+        tap("Tools")
+        film(1100)
+        tap("GST calculator")
+        film(1000)
+        tap("40%")
+        film(1200)
+        tap("GST is included")
+        film(1300)
+        compose.onNodeWithContentDescription("Back").performSemanticsAction(SemanticsActions.OnClick)
+        film(700)
+        tap("SIP calculator")
+        film(900)
+        tap("See the working")
+        film(1700)
+    }
+
+    @Test fun tour() {
+        start("tour")
         film(2200)
         scroll(420)
         compose.onNodeWithText("Loans").performTouchInput { down(center) }
@@ -73,6 +100,8 @@ class MotionClip {
         film(1100)
         tap("Tools")
         film(1100)
+        tap("EMI calculator")
+        film(900)
         val period = compose.onNode(
             hasContentDescription("Loan period") and SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo),
         )

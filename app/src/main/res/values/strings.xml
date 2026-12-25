@@ -52,31 +52,85 @@
     <string name="papers_ready">papers ready</string>
     <string name="papers_all_ready">All papers ready</string>
     <string name="good_to_know">Good to know</string>
-    <string name="open_emi">Work out an EMI</string>
 
     <!-- Look through -->
     <string name="see_working">See the working</string>
     <string name="hide_working">Hide the working</string>
 
-    <!-- EMI calculator -->
+    <!-- Every calculator -->
+    <string name="tools_note">Change any figure and see the answer straight away. Every result is an estimate.</string>
+    <string name="check_entries">Check the entries below</string>
+    <string name="amount_error">Enter %1$s to ₹100 crore</string>
+    <string name="percent_error">Enter 0%% to %1$d%%</string>
+    <string name="period_error">Enter 1 to 480 months</string>
+    <string name="months_unit">months</string>
+    <string name="monthly_rate">Interest rate a month</string>
+    <string name="formula_title">How it is worked out</string>
+
     <string name="emi_title">EMI calculator</string>
+    <string name="emi_summary">What a loan costs every month, and in all.</string>
     <string name="emi_monthly">Monthly EMI</string>
-    <string name="emi_missing">Check the entries below</string>
     <string name="emi_loan">Loan</string>
     <string name="emi_interest">Interest</string>
     <string name="emi_amount">Loan amount</string>
     <string name="emi_rate">Yearly interest</string>
     <string name="emi_period">Loan period</string>
-    <string name="emi_months">months</string>
-    <string name="emi_amount_error">Enter ₹1,000 to ₹100 crore</string>
-    <string name="emi_rate_error">Enter 0 to 50 percent</string>
-    <string name="emi_period_error">Enter 1 to 480 months</string>
     <string name="emi_total">Total you pay</string>
-    <string name="emi_monthly_rate">Interest rate a month</string>
-    <string name="emi_formula_title">How it is worked out</string>
     <string name="emi_formula">EMI = P × r × (1 + r)ⁿ ÷ ((1 + r)ⁿ − 1)</string>
     <string name="emi_formula_key">P is the loan, r is the monthly rate and n is the number of months. The rate is assumed to stay the same, with interest charged on what is still owed.</string>
     <string name="emi_estimate">Estimate only. This is not a loan offer or approval. Your lender’s figure can differ because of fees, dates and rounding.</string>
+
+    <string name="eligibility_title">Loan eligibility</string>
+    <string name="eligibility_summary">How large a loan your income could repay.</string>
+    <string name="eligibility_answer">Rough loan amount</string>
+    <string name="eligibility_income">Monthly income</string>
+    <string name="eligibility_others">EMIs you pay now</string>
+    <string name="eligibility_share">Income for all EMIs</string>
+    <string name="eligibility_all">%1$s of income</string>
+    <string name="eligibility_room">Room for a new EMI</string>
+    <string name="eligibility_none">The EMIs you pay now already use this much of your income, so there is no room for a new one.</string>
+    <string name="eligibility_formula">Loan = E × ((1 + r)ⁿ − 1) ÷ (r × (1 + r)ⁿ)</string>
+    <string name="eligibility_formula_key">E is the room for a new EMI, r is the monthly rate and n is the number of months. How much of your income can go to EMIs is an assumption. Each lender has its own limit, so change it to match.</string>
+    <string name="eligibility_estimate">Estimate only. This is not a loan offer or approval. Lenders also look at your credit history, age, job and other costs.</string>
+
+    <string name="gst_title">GST calculator</string>
+    <string name="gst_summary">Add GST to a price, or find the GST inside it.</string>
+    <string name="gst_add">Add GST</string>
+    <string name="gst_find">GST is included</string>
+    <string name="gst_price">Price before GST</string>
+    <string name="gst_tax">GST</string>
+    <string name="gst_tax_at">GST at %1$s</string>
+    <string name="gst_total">Price with GST</string>
+    <string name="gst_rate">GST rate</string>
+    <string name="gst_cgst">CGST, half</string>
+    <string name="gst_sgst">SGST, half</string>
+    <string name="gst_formula_add">GST = price × rate ÷ 100</string>
+    <string name="gst_formula_find">Price = total × 100 ÷ (100 + rate)</string>
+    <string name="gst_formula_key">For a sale within one state, GST is half CGST and half SGST. For a sale to another state it is all IGST.</string>
+    <string name="gst_note">These are the common rates. Some goods have another rate, which you can type. Rates change, so ask us which one applies to you.</string>
+
+    <string name="sip_title">SIP calculator</string>
+    <string name="sip_summary">What investing every month could grow to.</string>
+    <string name="sip_answer">Possible value</string>
+    <string name="sip_amount">Monthly amount</string>
+    <string name="sip_paid">You put in</string>
+    <string name="sip_earned">Possible growth</string>
+    <string name="sip_rate">Assumed yearly return</string>
+    <string name="sip_monthly_rate">Assumed return a month</string>
+    <string name="sip_period">How long</string>
+    <string name="sip_formula">Value = P × ((1 + r)ⁿ − 1) ÷ r × (1 + r)</string>
+    <string name="sip_formula_key">P is the monthly amount, put in at the start of each month. r is the monthly return and n is the number of months. Real returns go up and down and are never this even.</string>
+    <string name="sip_note">You choose the return, and nobody can promise it. Mutual funds carry market risk, so you can also lose money. Fees and tax are not included.</string>
+
+    <string name="fd_title">Fixed deposit</string>
+    <string name="fd_summary">What a bank deposit pays at the end.</string>
+    <string name="fd_answer">Amount at the end</string>
+    <string name="fd_amount">Deposit</string>
+    <string name="fd_period">How long</string>
+    <string name="fd_quarter_rate">Interest rate a quarter</string>
+    <string name="fd_formula">Amount = P × (1 + R ÷ 400)^q</string>
+    <string name="fd_formula_key">P is the deposit, R is the yearly rate and q is the number of full quarters. Interest is added every three months, and any months left over earn simple interest.</string>
+    <string name="fd_note">Estimate only, before tax. Your bank’s figure can differ, as banks count days and add interest in different ways.</string>
     <plurals name="years">
         <item quantity="one">%d year</item>
         <item quantity="other">%d years</item>
@@ -86,7 +140,51 @@
         <item quantity="other">%d months</item>
     </plurals>
 
-    <!-- Only until every screen exists -->
-    <string name="not_built_title">Not built yet</string>
-    <string name="not_built_note">%1$s comes in the next step, once the look of the first screens is approved.</string>
+    <!-- Services and contact -->
+    <string name="services_note">Tap a service to see how we help and which papers to bring.</string>
+    <string name="contact_phone">Phone and WhatsApp</string>
+    <string name="contact_online">Online</string>
+    <string name="contact_website">Website</string>
+    <string name="sunday">Sunday</string>
+    <string name="closed">Closed</string>
+    <string name="no_browser">No browser found. The website is %1$s.</string>
+
+    <!-- Send your papers -->
+    <string name="documents_send_these">Send these papers</string>
+    <string name="documents_choose">Choose files</string>
+    <string name="documents_more">Add more files</string>
+    <string name="documents_none">No files yet</string>
+    <string name="documents_tip">Clear photos and PDFs work best.</string>
+    <string name="documents_ready">Ready to send</string>
+    <string name="documents_reading">Reading file…</string>
+    <string name="documents_remove">Remove %1$s</string>
+    <string name="documents_too_big">This is more than most email apps take, which is about 25 MB. Use WhatsApp, or send fewer files at a time.</string>
+    <string name="files_gone">A file can no longer be opened. Please choose your files again.</string>
+    <string name="documents_topic">What are they about?</string>
+    <string name="documents_other">Something else</string>
+    <string name="documents_email">Send by email</string>
+    <string name="documents_whatsapp">Send on WhatsApp</string>
+    <string name="documents_subject">Papers for SNK Tax Fin</string>
+    <string name="documents_subject_about">Papers for SNK Tax Fin: %1$s</string>
+    <string name="documents_message">%1$s\n\nMy name: </string>
+    <string name="documents_how">How it works</string>
+    <string name="documents_private">This app does not upload or keep your files. You send them yourself, from your own email or WhatsApp.</string>
+    <string name="documents_how_email">Email opens ready for %1$s, with your files attached. Add your name and press Send.</string>
+    <string name="documents_how_whatsapp">WhatsApp asks who to send to. Choose your chat with SNK Tax Fin, %1$s. If you have no chat yet, start one first.</string>
+    <string name="documents_open_chat">Start a WhatsApp chat</string>
+    <plurals name="documents_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+
+    <!-- Certificates -->
+    <string name="certificates_note">Signatures and personal numbers are hidden for safety.</string>
+    <string name="certificates_open">Look closer at %1$s</string>
+    <string name="certificates_sample">Sample</string>
+    <string name="certificates_sample_note">The real certificate goes here before the app is released.</string>
+    <string name="certificates_zoom">Pinch or double-tap to look closer</string>
+    <string name="certificates_zoom_action">Zoom</string>
+    <string name="close">Close</string>
+
+    <string name="disclaimer">Disclaimer</string>
 </resources>

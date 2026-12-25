@@ -6,6 +6,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -43,6 +44,7 @@ import com.snktaxfin.app.design.Motion
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.SnkType
 import com.snktaxfin.app.design.Space
+import com.snktaxfin.app.design.shrinkToFit
 
 /**
  * The app's signature move. A result sits on a coral sheet, and the working behind it is on an aqua sheet
@@ -138,7 +140,15 @@ private fun Tab(open: Boolean, pull: () -> Float, onClick: () -> Unit) {
             .padding(horizontal = Space.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(if (open) R.string.hide_working else R.string.see_working), Modifier.weight(1f), style = SnkType.label, color = Snk.colors.ink)
+        Box(Modifier.weight(1f).padding(end = Space.x2)) {
+            Text(
+                stringResource(if (open) R.string.hide_working else R.string.see_working),
+                Modifier.shrinkToFit(),
+                style = SnkType.label,
+                color = Snk.colors.ink,
+                softWrap = false,
+            )
+        }
         Arrow(degrees = { 90f + 180f * pull() })
     }
 }

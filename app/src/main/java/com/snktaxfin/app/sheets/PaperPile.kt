@@ -103,8 +103,9 @@ private fun PaperRow(name: String, done: Boolean, tint: Tint, last: Boolean, onT
     }
 }
 
+/** Sheets in a loose pile, with a dashed outline where one is missing. */
 @Composable
-private fun Pile(ready: List<Boolean>, modifier: Modifier) {
+fun Pile(ready: List<Boolean>, modifier: Modifier) {
     val colors = Snk.colors
     val drops = ready.mapIndexed { i, on -> animateFloatAsState(if (on) 1f else 0f, Motion.sheet(), label = "paper $i") }
     Canvas(modifier) {

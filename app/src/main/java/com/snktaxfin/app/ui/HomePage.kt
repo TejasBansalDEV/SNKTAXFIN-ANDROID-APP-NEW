@@ -74,6 +74,7 @@ import com.snktaxfin.app.sheets.Arrow
 import com.snktaxfin.app.sheets.Mark
 import com.snktaxfin.app.sheets.MarkArt
 import com.snktaxfin.app.sheets.OverprintButton
+import com.snktaxfin.app.sheets.RowArrow
 import com.snktaxfin.app.sheets.SheetButton
 import com.snktaxfin.app.sheets.SnkMark
 import com.snktaxfin.app.sheets.SnkStrips
@@ -100,7 +101,7 @@ fun HomePage(contact: Contact, go: (Route) -> Unit, clock: () -> ZonedDateTime) 
                 Hero(contact, clock)
                 SectionTitle(stringResource(R.string.home_services))
                 ServiceGrid(go)
-                DocumentsSheet(Modifier.padding(top = Space.x12)) { go(it) }
+                DocumentsSheet(Modifier.padding(top = Space.x12)) { go(Route.documents()) }
                 About(go)
                 Visit(contact)
                 val privacy = stringResource(R.string.privacy)
@@ -109,11 +110,11 @@ fun HomePage(contact: Contact, go: (Route) -> Unit, clock: () -> ZonedDateTime) 
                         .padding(top = Space.x6, bottom = Space.x12)
                         .fillMaxWidth()
                         .heightIn(min = Space.touch)
-                        .clickable(role = Role.Button) { go(Route.notBuilt(privacy)) },
+                        .clickable(role = Role.Button) { go(Route.Privacy) },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(privacy, Modifier.weight(1f), style = SnkType.label, color = Snk.colors.inkSoft)
-                    Arrow()
+                    RowArrow()
                 }
             }
         }
@@ -167,8 +168,6 @@ private fun ShrinkingLogo(statusBar: Dp, top: Dp, side: Dp, width: Dp, height: D
 
 @Composable
 private fun Hero(contact: Contact, clock: () -> ZonedDateTime) {
-    val message = stringResource(R.string.message_general)
-    val subject = stringResource(R.string.email_subject)
     Text(
         stringResource(R.string.home_headline),
         Modifier.padding(top = Space.x6).semantics { heading() },
@@ -182,6 +181,13 @@ private fun Hero(contact: Contact, clock: () -> ZonedDateTime) {
         color = Snk.colors.inkSoft,
     )
     OpenNow(clock, Modifier.padding(top = Space.x4))
+    ContactButtons(contact)
+}
+
+@Composable
+fun ContactButtons(contact: Contact) {
+    val message = stringResource(R.string.message_general)
+    val subject = stringResource(R.string.email_subject)
     OverprintButton(stringResource(R.string.call), contact::call, Modifier.padding(top = Space.x6))
     Pair(
         Space.x3,
@@ -193,7 +199,7 @@ private fun Hero(contact: Contact, clock: () -> ZonedDateTime) {
 
 /** Two small sheets that are together while the office is open and apart while it is closed, plus the words. */
 @Composable
-private fun OpenNow(clock: () -> ZonedDateTime, modifier: Modifier = Modifier) {
+fun OpenNow(clock: () -> ZonedDateTime, modifier: Modifier = Modifier) {
     val status by produceState(officeStatus(clock())) {
         while (true) {
             delay(30_000)
@@ -261,14 +267,14 @@ private fun MarkTile(mark: Mark, name: String, beside: Boolean, modifier: Modifi
 }
 
 @Composable
-private fun DocumentsSheet(modifier: Modifier, go: (Route) -> Unit) {
+private fun DocumentsSheet(modifier: Modifier, onClick: () -> Unit) {
     val title = stringResource(R.string.home_documents)
     Row(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(Space.corner))
             .background(Snk.colors.aquaWash)
-            .clickable(role = Role.Button) { go(Route.notBuilt(title)) }
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(Space.x6),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Space.x4),
@@ -310,7 +316,7 @@ private fun About(go: (Route) -> Unit) {
                 .padding(top = Space.x6)
                 .clip(RoundedCornerShape(Space.corner))
                 .background(Snk.colors.paper)
-                .clickable(role = Role.Button) { go(Route.notBuilt(certificates)) }
+                .clickable(role = Role.Button) { go(Route.Certificates) }
                 .heightIn(min = Space.touch)
                 .padding(horizontal = Space.x4),
             verticalAlignment = Alignment.CenterVertically,
@@ -323,7 +329,7 @@ private fun About(go: (Route) -> Unit) {
 }
 
 @Composable
-private fun Visit(contact: Contact) {
+fun Visit(contact: Contact) {
     SectionTitle(stringResource(R.string.home_visit), gap = Space.x1)
     val tight = isTight()
     Business.offices.forEach { office: Office ->
@@ -344,17 +350,11 @@ private fun Visit(contact: Contact) {
             if (!tight) button(Modifier.padding(start = Space.x4))
         }
     }
-    LedgerRow {
-        Text(stringResource(R.string.hours), Modifier.weight(1f).padding(end = Space.x3), style = SnkType.body, color = Snk.colors.ink)
-        Text(
-            stringResource(R.string.hours_value, clockTime(Business.opens), clockTime(Business.closes)),
-            style = SnkType.figure,
-            color = Snk.colors.ink,
-        )
-    }
-    LedgerRow(last = true) {
-        Text(stringResource(R.string.fee), Modifier.weight(1f), style = SnkType.body, color = Snk.colors.ink)
-        Text(rupees(Business.CONSULTATION_FEE), style = SnkType.figure, color = Snk.colors.ink)
-    }
+    LedgerPair(
+        stringResource(R.string.hours),
+        stringResource(R.string.hours_value, clockTime(Business.opens), clockTime(Business.closes)),
+    )
+    LedgerPair(stringResource(R.string.sunday), stringResource(R.string.closed))
+    LedgerPair(stringResource(R.string.fee), rupees(Business.CONSULTATION_FEE), last = true)
     Text(stringResource(R.string.call_first), style = SnkType.small, color = Snk.colors.inkSoft)
 }

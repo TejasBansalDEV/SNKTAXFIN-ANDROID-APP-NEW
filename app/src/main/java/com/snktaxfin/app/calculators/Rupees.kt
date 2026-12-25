@@ -14,3 +14,11 @@ fun rupees(amount: BigDecimal): String {
 }
 
 fun rupees(amount: Long): String = rupees(BigDecimal.valueOf(amount))
+
+/** The same, with paise when there are any: "₹847.46", but "₹1,000". For bills, where paise matter. */
+fun rupeesAndPaise(amount: BigDecimal): String {
+    val exact = amount.setScale(2, RoundingMode.HALF_UP)
+    val whole = exact.setScale(0, RoundingMode.DOWN)
+    val paise = (exact - whole).abs().unscaledValue().toInt()
+    return if (paise == 0) rupees(whole) else rupees(whole) + "." + paise.toString().padStart(2, '0')
+}

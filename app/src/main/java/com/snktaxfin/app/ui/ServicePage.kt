@@ -8,11 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -44,7 +42,6 @@ import com.snktaxfin.app.calculators.rupees
 import com.snktaxfin.app.content.Business
 import com.snktaxfin.app.content.ReadyPapers
 import com.snktaxfin.app.content.Service
-import com.snktaxfin.app.content.Tool
 import com.snktaxfin.app.design.Motion
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.SnkType
@@ -55,7 +52,7 @@ import com.snktaxfin.app.sheets.PaperPile
 import com.snktaxfin.app.sheets.SheetButton
 
 @Composable
-fun ServicePage(service: Service, contact: Contact, onBack: () -> Unit, openEmi: () -> Unit) {
+fun ServicePage(service: Service, contact: Contact, onBack: () -> Unit, go: (Route) -> Unit) {
     val colors = Snk.colors
     val scroll = rememberScrollState()
     var titleHeight by remember { mutableIntStateOf(0) }
@@ -91,10 +88,19 @@ fun ServicePage(service: Service, contact: Contact, onBack: () -> Unit, openEmi:
                             Text(rupees(Business.CONSULTATION_FEE), style = SnkType.figure, color = colors.ink)
                         }
                     }
-                    if (service.tool == Tool.Emi) {
-                        SheetButton(stringResource(R.string.open_emi), openEmi, Modifier.padding(top = Space.x4).fillMaxWidth())
+                    service.calculators.forEachIndexed { i, calculator ->
+                        SheetButton(
+                            stringResource(calculator.title),
+                            { go(Route.calculator(calculator)) },
+                            Modifier.padding(top = if (i == 0) Space.x4 else Space.x3).fillMaxWidth(),
+                        )
                     }
                     Papers(service)
+                    SheetButton(
+                        stringResource(R.string.documents_send_these),
+                        { go(Route.documents(service.mark)) },
+                        Modifier.padding(top = Space.x4).fillMaxWidth(),
+                    )
                     if (service.note != null) {
                         SectionTitle(stringResource(R.string.good_to_know))
                         Text(
@@ -112,17 +118,7 @@ fun ServicePage(service: Service, contact: Contact, onBack: () -> Unit, openEmi:
             TopBar(service.name, onBack, titleHeight) { scroll.value }
         }
         val message = stringResource(R.string.message_service, service.name)
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .background(colors.paper)
-                .drawBehind { drawLine(colors.line, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
-                .navigationBarsPadding()
-                .padding(horizontal = Space.margin, vertical = Space.x3),
-            contentAlignment = Alignment.Center,
-        ) {
-            OverprintButton(stringResource(R.string.ask_whatsapp), { contact.whatsApp(message) }, Modifier.widthIn(max = MAX_WIDTH))
-        }
+        ActionBar { OverprintButton(stringResource(R.string.ask_whatsapp), { contact.whatsApp(message) }) }
     }
 }
 
