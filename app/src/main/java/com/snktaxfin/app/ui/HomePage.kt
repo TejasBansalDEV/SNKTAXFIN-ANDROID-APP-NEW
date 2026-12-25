@@ -86,7 +86,7 @@ import java.util.Locale
 import kotlinx.coroutines.delay
 
 @Composable
-fun HomePage(contact: Contact, hasDocuments: Boolean, go: (Route) -> Unit, clock: () -> ZonedDateTime) {
+fun HomePage(contact: Contact, go: (Route) -> Unit, clock: () -> ZonedDateTime) {
     val scroll = rememberScrollState()
     val statusBar = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -102,7 +102,7 @@ fun HomePage(contact: Contact, hasDocuments: Boolean, go: (Route) -> Unit, clock
                 SectionTitle(stringResource(R.string.home_services))
                 ServiceGrid(go)
                 DocumentsSheet(Modifier.padding(top = Space.x12)) { go(Route.documents()) }
-                About(hasDocuments, go)
+                About(go)
                 Visit(contact)
                 val privacy = stringResource(R.string.privacy)
                 Row(
@@ -291,7 +291,7 @@ private fun DocumentsSheet(modifier: Modifier, onClick: () -> Unit) {
 }
 
 @Composable
-private fun About(hasDocuments: Boolean, go: (Route) -> Unit) {
+private fun About(go: (Route) -> Unit) {
     SectionTitle(stringResource(R.string.home_about))
     Column(
         Modifier
@@ -308,21 +308,19 @@ private fun About(hasDocuments: Boolean, go: (Route) -> Unit) {
             style = SnkType.label,
             color = Snk.colors.ink,
         )
-        if (hasDocuments) {
-            Row(
-                Modifier
-                    .padding(top = Space.x6)
-                    .clip(RoundedCornerShape(Space.corner))
-                    .background(Snk.colors.paper)
-                    .clickable(role = Role.Button) { go(Route.Published) }
-                    .heightIn(min = Space.touch)
-                    .padding(horizontal = Space.x4),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Space.x2),
-            ) {
-                Text(stringResource(R.string.home_published), style = SnkType.label, color = Snk.colors.ink)
-                Arrow()
-            }
+        Row(
+            Modifier
+                .padding(top = Space.x6)
+                .clip(RoundedCornerShape(Space.corner))
+                .background(Snk.colors.paper)
+                .clickable(role = Role.Button) { go(Route.Published) }
+                .heightIn(min = Space.touch)
+                .padding(horizontal = Space.x4),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Space.x2),
+        ) {
+            Text(stringResource(R.string.home_published), style = SnkType.label, color = Snk.colors.ink)
+            Arrow()
         }
     }
 }

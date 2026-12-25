@@ -84,8 +84,6 @@ class Documents(private val folder: File, address: String, private val server: S
     fun practise() = OwnerDocuments(PracticeStorage(File(folder, "practice").apply { mkdirs() }), practice = true, scratch)
 
     companion object {
-        /** Null until the public address is known, and then the app does not offer the page at all. */
-        fun of(context: Context): Documents? =
-            if (Business.DOCUMENTS_ADDRESS.isEmpty()) null else Documents(context.filesDir, Business.DOCUMENTS_ADDRESS)
+        fun of(context: Context) = Documents(context.filesDir, Business.DOCUMENTS_ADDRESS)
     }
 }

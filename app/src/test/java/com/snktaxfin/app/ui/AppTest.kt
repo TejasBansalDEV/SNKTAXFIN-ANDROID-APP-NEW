@@ -27,7 +27,6 @@ import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import com.snktaxfin.app.MainActivity
 import com.snktaxfin.app.content.services
-import com.snktaxfin.app.published.Documents
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -154,10 +153,10 @@ class AppTest {
         compose.onNodeWithText("Tax and legal help in Ludhiana").assertExists()
     }
 
-    @Test fun `documents are offered only when their address is set`() {
-        compose.onNodeWithText("Gopal Bansal").assertExists()
-        val button = compose.onNodeWithText("Certificates and documents")
-        if (Documents.of(compose.activity) == null) button.assertDoesNotExist() else button.assertExists()
+    @Test fun `the owner's sign-in is reached from Home`() {
+        compose.onNodeWithText("Certificates and documents").performScrollTo().performClick()
+        compose.onNodeWithText("Add or change documents").performScrollTo().performClick()
+        compose.onNodeWithText("Sign in").assertExists()
     }
 
     @Test fun `everything tappable is at least 48dp tall`() {

@@ -74,7 +74,7 @@ value class Route(val key: String) {
 @Composable
 fun App(
     start: Route = Route.Home,
-    published: (Context) -> Documents? = Documents::of,
+    published: (Context) -> Documents = Documents::of,
     clock: () -> ZonedDateTime = ZonedDateTime::now,
 ) {
     val context = LocalContext.current
@@ -129,7 +129,7 @@ fun App(
 private fun Page(
     route: Route,
     contact: Contact,
-    documents: Documents?,
+    documents: Documents,
     clock: () -> ZonedDateTime,
     go: (Route) -> Unit,
     back: () -> Unit,
@@ -138,8 +138,8 @@ private fun Page(
     when {
         service != null -> ServicePage(serviceFor(service), contact, back, go)
         route.key.startsWith(Route.documents().key) -> DocumentsPage(route.papersFor, contact, back)
-        route == Route.Published && documents != null -> PublishedPage(documents.published, contact, back) { go(Route.Owner) }
-        route == Route.Owner && documents != null -> OwnerPage(documents, back)
+        route == Route.Published -> PublishedPage(documents.published, contact, back) { go(Route.Owner) }
+        route == Route.Owner -> OwnerPage(documents, back)
         route == Route.Privacy -> PrivacyPage(contact, back)
         route == Route.Services -> ServicesPage(go)
         route == Route.Gst -> TabPage(stringResource(R.string.gst_title), stringResource(R.string.gst_summary)) {
@@ -147,7 +147,7 @@ private fun Page(
         }
         route == Route.GstFromService -> SubPage(stringResource(R.string.gst_title), back) { GstCalculator() }
         route == Route.Contact -> ContactPage(contact, clock)
-        else -> HomePage(contact, hasDocuments = documents != null, go, clock)
+        else -> HomePage(contact, go, clock)
     }
 }
 

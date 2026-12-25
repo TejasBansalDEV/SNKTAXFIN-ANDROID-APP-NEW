@@ -24,6 +24,8 @@ class PublishedDocuments(private val store: File, private val address: String) {
     /** What is published now. Copies of files that have gone are deleted. */
     @Throws(IOException::class)
     fun refresh(): List<PublishedFile> {
+        // The public address is not known yet, so clients cannot be shown anything.
+        if (address.isEmpty()) return emptyList()
         val text = get(INDEX) { it.readBytes().decodeToString() }
         val files = readIndex(text)
         store.mkdirs()

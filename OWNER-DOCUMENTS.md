@@ -38,7 +38,7 @@ Clients read the files from a public address. It is `DOCUMENTS_ADDRESS` in `cont
 
 `https://cdn.dbbyte.com/PUBLIC-TOKEN/snktaxfin-documents/`
 
-To find it, open the bucket in the dashboard, copy the CDN link of `documents.json`, and leave off `documents.json`. It is not a secret. While it is empty, the app leaves the page out.
+To find it, open the bucket in the dashboard, copy the CDN link of `documents.json`, and leave off `documents.json`. It is not a secret. While it is empty, the owner can add documents but clients see "Nothing here yet".
 
 Do not delete `documents.json`. It is the list of what is published.
 
