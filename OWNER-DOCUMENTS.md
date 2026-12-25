@@ -34,11 +34,11 @@ If the phone is lost or someone else sees the key, revoke it in the dashboard an
 
 ## The public address
 
-Clients read the files from a public address. It is `DOCUMENTS_ADDRESS` in `content/BusinessContent.kt`, and looks like this:
+Clients read the files from a public address. It is `DOCUMENTS_ADDRESS` in `content/BusinessContent.kt`:
 
-`https://cdn.dbbyte.com/PUBLIC-TOKEN/snktaxfin-documents/`
+`https://cdn.dbbyte.com/2274676f/snktaxfin-documents/`
 
-To find it, open the bucket in the dashboard, copy the CDN link of `documents.json`, and leave off `documents.json`. It is not a secret. While it is empty, the owner can add documents but clients see "Nothing here yet".
+It is not a secret. If the bucket ever changes, open the new one in the dashboard, copy the CDN link of `documents.json`, and leave off `documents.json`.
 
 Do not delete `documents.json`. It is the list of what is published.
 

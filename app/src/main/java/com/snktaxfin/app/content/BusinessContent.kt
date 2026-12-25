@@ -25,10 +25,10 @@ object Business {
 
     /**
      * Where the owner's certificates and other documents are kept at dbbyte.com. The address is public and ends in a
-     * slash. While it is empty the owner can add documents but clients see none. See OWNER-DOCUMENTS.md.
+     * slash. See OWNER-DOCUMENTS.md.
      */
     const val DOCUMENTS_BUCKET = "snktaxfin-documents"
-    const val DOCUMENTS_ADDRESS = ""
+    const val DOCUMENTS_ADDRESS = "https://cdn.dbbyte.com/2274676f/snktaxfin-documents/"
 
     const val CONSULTATION_FEE = 2_500L
 

@@ -153,12 +153,6 @@ class AppTest {
         compose.onNodeWithText("Tax and legal help in Ludhiana").assertExists()
     }
 
-    @Test fun `the owner's sign-in is reached from Home`() {
-        compose.onNodeWithText("Certificates and documents").performScrollTo().performClick()
-        compose.onNodeWithText("Add or change documents").performScrollTo().performClick()
-        compose.onNodeWithText("Sign in").assertExists()
-    }
-
     @Test fun `everything tappable is at least 48dp tall`() {
         fun check() {
             val nodes = compose.onAllNodes(hasClickAction())

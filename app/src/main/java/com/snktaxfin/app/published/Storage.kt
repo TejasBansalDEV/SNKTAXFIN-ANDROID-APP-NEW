@@ -47,18 +47,23 @@ class Dbbyte(private val key: String, private val server: String, private val bu
             content.inputStream().use { it.copyTo(out) }
             out.write(after.toByteArray())
         }
-        forget(name)
+        // Every other file has a name that was never used before.
+        if (name == INDEX) forget(name)
     }
 
     override fun delete(name: String) {
         ask("DELETE", "/storage/$bucket/delete/$name") { if (it.responseCode != HttpURLConnection.HTTP_NOT_FOUND) expect(it) }
-        forget(name)
     }
 
-    /** Clients are served saved copies, so ask for the old one to be dropped. The change itself is already made if this fails. */
+    /**
+     * Clients are served saved copies for up to a day unless we ask for the old one to be dropped, so ask more than once
+     * if needed. The change itself is already made, so failing here must not undo it.
+     */
     private fun forget(name: String) {
         val request = JSONObject().put("slug", bucket).put("scope", "file").put("path", name).toString().toByteArray()
-        runCatching { send("POST", "/purge", "application/json", request.size.toLong()) { it.write(request) } }
+        repeat(3) {
+            if (runCatching { send("POST", "/purge", "application/json", request.size.toLong()) { it.write(request) } }.isSuccess) return
+        }
     }
 
     private fun send(method: String, path: String, type: String, length: Long, body: (OutputStream) -> Unit) = ask(method, path) {

@@ -44,7 +44,7 @@ For every update that goes to Google Play, raise `versionCode` in `app/build.gra
 ## Before release
 
 - [ ] Gopal Bansal approves all wording, and checks it against the Bar Council of India's limits on what an advocate may publish
-- [ ] The public address of the owner's documents is filled in, and the owner has a key of their own (`OWNER-DOCUMENTS.md`)
+- [ ] The owner has a key of their own, only for the documents bucket (`OWNER-DOCUMENTS.md`)
 - [ ] The privacy policy is online, because Google Play asks for the link
 - [ ] The app is tried on a real phone: calls, WhatsApp, email with files, directions, and adding and opening documents
 
