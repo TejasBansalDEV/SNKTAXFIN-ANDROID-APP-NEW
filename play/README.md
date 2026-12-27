@@ -68,15 +68,15 @@ Paste this into the form:
 |---|---|
 | Does the app collect or share any of the required data types? | Yes. Only the owner's page does, but the form covers everyone who uses the app |
 | Is all of it encrypted in transit? | Yes |
-| Can people create an account in the app? | No. The owner's key is made outside the app |
+| Which ways to create an account does the app support? | "My app does not allow users to create an account". The owner's key is made outside the app |
 | Can people ask for their data to be deleted? | Yes. The owner deletes documents in the app, and clients can ask by email or phone, as the privacy policy says |
-| Data types | **Photos** and **Files and docs** |
-| For both: collected or shared? | Collected. Not shared: DBByte only stores them for us, and the owner chooses who sees them |
-| For both: processed only for a moment? | No, they are stored |
-| For both: required or optional? | Optional |
-| For both: why? | App functionality |
+| Data types | **Name**, **Photos** and **Files and docs**. The names are the ones the owner types for clients |
+| For each: collected or shared? | Collected. Not shared: DBByte only stores them for us, and the owner chooses who sees them |
+| For each: processed only for a moment? | No, they are stored |
+| For each: required or optional? | Optional |
+| For each: why? | App functionality |
 
-Clients' documents are encrypted before they leave the owner's phone, but declare them all the same: the public ones are not. Papers that clients send are not included. The app hands them to the client's own email or WhatsApp, and only when the client asks.
+Clients' names and documents are encrypted before they leave the owner's phone, but declare them all the same: the public documents are not. Papers that clients send are not included. The app hands them to the client's own email or WhatsApp, and only when the client asks.
 
 ## 5. Store listing
 
