@@ -49,6 +49,7 @@ class ClientsPageTest : StorageScreens() {
         val chooser = activity.nextStartedActivity
         assertEquals(Intent.ACTION_CHOOSER, chooser.action)
         @Suppress("DEPRECATION") val message = chooser.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!.getStringExtra(Intent.EXTRA_TEXT)!!
+        assertTrue(message, "https://play.google.com/store/apps/details?id=com.snktaxfin.clients\n" in message)
         return Regex("Enter your code: (\\S+)").find(message)!!.groupValues[1]
     }
 

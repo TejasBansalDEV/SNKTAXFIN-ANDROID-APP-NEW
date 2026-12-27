@@ -5,6 +5,7 @@ import com.snktaxfin.app.content.Business
 import java.io.File
 import java.io.IOException
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 
 /** What the owner can do once signed in. Each change is on every client's phone the next time the page is opened. */
 class OwnerDocuments(private val storage: Storage, val practice: Boolean, private val scratch: File) {
@@ -89,8 +90,15 @@ class Documents(private val folder: File, address: String, private val server: S
 
     fun practiseClients() = Clients(practice, "practice", practice = true, scratch)
 
+    /** Always the same one, so that closing it also stops whatever a page is still loading. */
+    private var opened: PublishedDocuments? = null
+
     /** Null until a client has entered a code on this phone. */
-    fun client(): PublishedDocuments? = if (secret.exists()) clientsFolder(Secret.ofHex(secret.readText())) else null
+    @Synchronized
+    fun client(): PublishedDocuments? {
+        if (opened == null && secret.exists()) opened = clientsFolder(Secret.ofHex(secret.readText()))
+        return opened
+    }
 
     /** [java.io.FileNotFoundException] if the code opens nothing. */
     @Throws(IOException::class)
@@ -98,14 +106,19 @@ class Documents(private val folder: File, address: String, private val server: S
         val typed = Secret.ofCode(code)
         val documents = clientsFolder(typed)
         documents.refresh()
-        secret.writeText(typed.hex)
+        synchronized(this) {
+            secret.writeText(typed.hex)
+            opened = documents
+        }
         return documents
     }
 
     /** Leaves nothing of the client's on this phone. */
+    @Synchronized
     fun closeClient() {
         client()?.forget()
         secret.delete()
+        opened = null
     }
 
     /** Looks at what was practised on this phone too, so that a practice code can be tried. */
@@ -115,6 +128,9 @@ class Documents(private val folder: File, address: String, private val server: S
     )
 
     companion object {
-        fun of(context: Context) = Documents(context.filesDir, Business.DOCUMENTS_ADDRESS)
+        private val made = ConcurrentHashMap<File, Documents>()
+
+        /** The same one after the screen is turned, when Android makes the whole page again. */
+        fun of(context: Context) = made.getOrPut(context.filesDir) { Documents(context.filesDir, Business.DOCUMENTS_ADDRESS) }
     }
 }

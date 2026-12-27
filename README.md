@@ -2,7 +2,7 @@
 
 A simple information app about SNK Tax Fin, Ludhiana, the practice of Gopal Bansal, Advocate. Clients need no account. The owner adds documents from inside the app, for everyone or for one client, who opens them with a code. Everything else works offline.
 
-**Status:** version 1.1.0 is complete except for the items under "Before release".
+**Status:** version 1.1.1 is complete except for the items under "Before release".
 
 ## Build
 

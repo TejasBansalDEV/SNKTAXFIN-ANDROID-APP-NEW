@@ -125,6 +125,43 @@ class ClientsTest {
         assertEquals(emptyList<File>(), File(temporary.root, "client").walk().filter { it.isFile }.toList())
     }
 
+    /** Closes the folder at the worst moment: after the storage has answered, and before the answer is saved. */
+    @Test fun `closing while something is loading leaves nothing on the phone`() {
+        val store = File(temporary.root, "closing")
+        val file = PublishedFile("123e4567-e89b-12d3-a456-426614174000.pdf", "Invoice 12", 5)
+        var during = {}
+        val folder = PublishedDocuments(store) { name, to ->
+            to.write((if (name == INDEX) writeIndex(listOf(file)) else "bytes").toByteArray())
+            during()
+            true
+        }
+        listOf<() -> Unit>({ folder.refresh() }, { folder.download(file) }, { folder.forOtherApp(file) }).forEach { load ->
+            during = {}
+            folder.refresh()
+            during = { folder.forget() }
+            assertThrows(FileNotFoundException::class.java) { load() }
+            assertFalse(store.exists())
+        }
+        during = {}
+        assertThrows("nothing loads after closing", FileNotFoundException::class.java) { folder.download(file) }
+        assertFalse(store.exists())
+        folder.refresh()
+        assertEquals("until the code is seen to work again", "bytes", folder.download(file).readText())
+    }
+
+    @Test fun `closing reaches the folder that a page is already showing`() {
+        val asha = clients.add("Asha")
+        clients.documents(asha).add(pdf("Invoice 12"))
+        val phone = phone("client")
+        val shown = phone.openWith(asha.code)
+        val file = shown.saved()!!.single()
+        assertTrue(phone.client() === shown)
+        phone.closeClient()
+        assertThrows(FileNotFoundException::class.java) { shown.download(file) }
+        assertEquals(emptyList<File>(), File(temporary.root, "client").walk().filter { it.isFile }.toList())
+        assertEquals("the code can be entered again", 1, phone.openWith(asha.code).saved()!!.size)
+    }
+
     @Test fun `a new code opens the same documents and the old one stops`() {
         val asha = clients.add("Asha")
         clients.documents(asha).add(pdf("Invoice 12"))

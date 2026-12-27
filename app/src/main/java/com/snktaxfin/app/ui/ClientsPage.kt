@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.core.content.edit
@@ -141,7 +142,7 @@ private fun ClientPage(
 ) {
     val folder = remember(client.code) { clients.documents(client) }
     val code = Code.shown(client.code)
-    val message = stringResource(R.string.client_message, code)
+    val message = stringResource(R.string.client_message, code, LocalContext.current.packageName)
     FolderEditor(
         client.name, stringResource(R.string.client_add), folder, documents, work, onBack,
         above = {

@@ -29,6 +29,7 @@ Use the same key for every update.
 | Question | Answer |
 |---|---|
 | App name | SNK Tax Fin |
+| Package name | `com.snktaxfin.clients` |
 | Default language | English (India) |
 | App or game | App |
 | Free or paid | Free |

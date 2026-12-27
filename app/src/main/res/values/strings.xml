@@ -185,7 +185,7 @@
     <string name="client_code">Code for this client</string>
     <string name="client_code_note">Anyone with this code can open these documents. Send it only to this client.</string>
     <string name="client_send">Send the code</string>
-    <string name="client_message">SNK Tax Fin has shared documents with you.\n\n1. Open the SNK Tax Fin app: https://play.google.com/store/apps/details?id=com.snktaxfin.app\n2. Tap \"Open your documents\"\n3. Enter your code: %1$s\n\nPlease keep the code private. Anyone who has it can open your documents.</string>
+    <string name="client_message">SNK Tax Fin has shared documents with you.\n\n1. Open the SNK Tax Fin app: https://play.google.com/store/apps/details?id=%2$s\n2. Tap \"Open your documents\"\n3. Enter your code: %1$s\n\nPlease keep the code private. Anyone who has it can open your documents.</string>
     <string name="client_old_code">The code you replaced may still work. Connect to the internet and open the client list again to switch it off.</string>
     <string name="client_add">Add documents</string>
     <string name="client_documents">Documents</string>

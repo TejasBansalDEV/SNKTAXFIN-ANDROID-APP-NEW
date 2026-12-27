@@ -10,11 +10,12 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.snktaxfin.app"
+        // The name on Google Play. It can never change once the app is there. "com.snktaxfin.app" was already taken.
+        applicationId = "com.snktaxfin.clients"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.1.1"
     }
 
     buildTypes {
