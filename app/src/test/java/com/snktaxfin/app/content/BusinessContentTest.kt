@@ -22,16 +22,18 @@ class BusinessContentTest {
 
     /** Google Play accepts financial products only from organisation accounts. This app comes from a personal one. */
     @Test fun `the app and its store page offer nothing financial`() {
-        val everything = listOf("src/main/res/values/strings.xml", "../docs/privacy-policy.html", "../play/description.txt", "../play/short-description.txt")
+        val everything = listOf("src/main/res/values/strings.xml", "../docs/privacy-policy.html", "../PRIVACY.md", "../play/description.txt", "../play/short-description.txt")
             .map { File(it).readText() } + services.toString() + (privacyText + disclaimerText).toString()
         val finance = Regex("""\b(loans?|lend\w*|insur\w*|invest\w*|mutual funds?|deposits?|emi|sip|credit|financ\w*)\b""", RegexOption.IGNORE_CASE)
         everything.forEach { assertEquals(emptyList<String>(), finance.findAll(it).map { m -> m.value }.toList()) }
     }
 
-    @Test fun `website privacy page says the same as the app`() {
+    @Test fun `public privacy pages say the same as the app`() {
         val page = File("../docs/privacy-policy.html").readText().replace("&#x27;", "'")
+        val github = File("../PRIVACY.md").readText()
         (privacyText + disclaimerText).forEach { (title, body) ->
             assertTrue(title, "<h2>$title</h2>" in page && "<p>$body</p>" in page)
+            assertTrue(title, "## $title\n\n$body\n" in github)
         }
     }
 }

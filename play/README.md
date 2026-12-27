@@ -4,11 +4,11 @@ For a **personal** Google Play developer account.
 
 ## 1. Put the privacy policy online
 
-Google needs a public link to `docs/privacy-policy.html`. The quickest way, while this repository is public: on GitHub open **Settings > Pages**, choose **Deploy from a branch**, then branch `main` and folder `/docs`, and save. A few minutes later it is at:
+Done. Google needs a public link, and this is it:
 
-`https://tejasbansaldev.github.io/SNKTAXFIN-ANDROID-APP-NEW/privacy-policy.html`
+`https://github.com/TejasBansalDEV/SNKTAXFIN-ANDROID-APP-NEW/blob/main/PRIVACY.md`
 
-Open the link to check it before using it. The policy already on snktaxfin.com is about the website, not this app.
+It works only while this repository is public and the file stays where it is. The policy already on snktaxfin.com is about the website, not this app.
 
 ## 2. Sign the app
 
@@ -55,7 +55,11 @@ Answer for what the app really does. If the app changes, check these again.
 
 Paste this into the form:
 
-> Clients use the whole app without signing in. One page is only for the business owner, who publishes certificates and documents there. To review it without a login: on Home, tap "Certificates and documents", then "Add or change documents", then "Practise". This is the same page with every function working, but changes stay on the phone.
+> Two places need a code or key, and both can be reviewed without one.
+>
+> 1. Clients can open documents shared with them by entering a code. To review this page: on Home, tap "Open your documents", then "See an example".
+>
+> 2. One page is only for the business owner, who adds the documents. To review it: on Home, tap "Certificates and documents", then "Add or change documents", then "Practise". This is the same page with every function working, including "Clients' documents", but changes stay on the phone. A code made while practising also works in "Open your documents" on the same phone.
 
 ### Data safety answers
 
@@ -64,14 +68,14 @@ Paste this into the form:
 | Does the app collect or share any of the required data types? | Yes. Only the owner's page does, but the form covers everyone who uses the app |
 | Is all of it encrypted in transit? | Yes |
 | Can people create an account in the app? | No. The owner's key is made outside the app |
-| Can people ask for their data to be deleted? | Yes, the owner deletes documents on the same page |
+| Can people ask for their data to be deleted? | Yes. The owner deletes documents in the app, and clients can ask by email or phone, as the privacy policy says |
 | Data types | **Photos** and **Files and docs** |
-| For both: collected or shared? | Collected. Not shared: DBByte only stores them for us, and the owner chooses to publish them |
+| For both: collected or shared? | Collected. Not shared: DBByte only stores them for us, and the owner chooses who sees them |
 | For both: processed only for a moment? | No, they are stored |
 | For both: required or optional? | Optional |
 | For both: why? | App functionality |
 
-Papers that clients send are not included. The app hands them to the client's own email or WhatsApp, and only when the client asks.
+Clients' documents are encrypted before they leave the owner's phone, but declare them all the same: the public ones are not. Papers that clients send are not included. The app hands them to the client's own email or WhatsApp, and only when the client asks.
 
 ## 5. Store listing
 
@@ -97,7 +101,7 @@ If the personal account was created **after 13 November 2023**, Google first ask
 2. Add the testers' Google account emails and send them the link that Google shows. Ask 15 or more people, in case some leave. They must stay opted in for all 14 days.
 3. Ask them to really use the app and tell you what they think. Google asks about this when you apply.
 
-Release notes for the first version: `First version: services, papers to bring, sending papers, certificates and documents, GST calculator, contact and directions.`
+Release notes for the first version: `First version: services, papers to bring, sending papers, opening documents shared with you, certificates, GST calculator, contact and directions.`
 
 ## Later updates
 

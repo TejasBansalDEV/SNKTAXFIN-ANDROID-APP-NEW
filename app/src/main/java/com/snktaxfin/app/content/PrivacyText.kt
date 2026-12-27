@@ -1,22 +1,30 @@
 package com.snktaxfin.app.content
 
 /**
- * Drafts until Gopal Bansal approves them. The same words are in docs/privacy-policy.html, which goes on the
- * website because Google Play asks for a link: change both together.
+ * Drafts until Gopal Bansal approves them. The same words are in PRIVACY.md, the page that Google Play links
+ * to, and in docs/privacy-policy.html: change all three together.
  */
 val privacyText = listOf(
     "About this policy" to
         "This is the privacy policy of the ${Business.NAME} app for Android. ${Business.NAME} is the practice of ${Business.OWNER}, " +
-        "Advocate, in Ludhiana. Last updated on 25 December 2026.",
+        "Advocate, in Ludhiana. Last updated on 27 December 2026.",
     "What this app collects" to
-        "Nothing from clients. There is no client account, no tracking and no advertising.",
+        "Nothing about how you use it. There is no client account, no tracking and no advertising. The only files it uploads are " +
+        "the ones ${Business.OWNER} adds, which are explained below.",
     "When the app uses the internet" to
-        "Only for the certificates and other documents that ${Business.OWNER} publishes. They are kept by DBByte (dbbyte.com), a " +
-        "file storage company, which can see your phone's internet address when you open them. We do not see who opens them. " +
-        "Copies are saved on your phone so that you can see them again offline, and go when you remove the app.",
-    "The owner's page" to
-        "${Business.OWNER} can sign in to add, change and delete these documents. Only files chosen there are uploaded, over an " +
-        "encrypted connection, and they are public. They stay until they are deleted on that page.",
+        "Only for documents that ${Business.OWNER} has added. They are kept in the United States by DBByte (dbbyte.com), a file storage " +
+        "company, which can see your phone's internet address when you open them. We do not see who opens them.",
+    "Documents for everyone" to
+        "${Business.OWNER} can sign in to publish certificates and other documents. These are public. Copies are saved on your phone " +
+        "so that you can see them again offline, and go when you remove the app.",
+    "Documents shared with one client" to
+        "${Business.OWNER} can share papers with a client, such as an invoice or a filed return. They can hold personal and tax details, " +
+        "so each is encrypted on ${Business.OWNER}'s phone before it is uploaded, and opens only with that client's code. The list of " +
+        "clients is encrypted too. Keep your code private, because anyone who has it can open your documents.",
+    "How long shared documents are kept" to
+        "Until ${Business.OWNER} deletes them. You can ask for yours to be corrected or deleted at any time: write to ${Business.EMAIL} " +
+        "or call ${Business.PHONE_SHOWN}. On your phone, your code and copies of your documents stay until you tap Close and forget the code, " +
+        "or remove the app. Copies you save in another app stay there.",
     "What stays on your phone" to
         "The papers you tick on a service page. They are saved on this phone only. They go when you untick them or remove the app.",
     "When you contact us" to

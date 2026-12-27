@@ -1,6 +1,7 @@
 package com.snktaxfin.app.published
 
 import com.snktaxfin.app.content.Business
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
@@ -9,12 +10,17 @@ import java.net.HttpURLConnection
 import java.net.URL
 import org.json.JSONObject
 
-/** Where the owner's documents are kept. All of it waits for the network or disk. */
-interface Storage {
-    /** Null only when there is certainly no such file, never because of a failure. */
+/** Somewhere files can be read from. It waits for the network or disk. */
+fun interface Source {
+    /** Copies the file into [to]. False only when there is certainly no such file, never because of a failure. */
     @Throws(IOException::class)
-    fun read(name: String): ByteArray?
+    fun read(name: String, to: OutputStream): Boolean
+}
 
+fun Source.text(name: String): String? = ByteArrayOutputStream().let { if (read(name, it)) it.toByteArray().decodeToString() else null }
+
+/** Where the owner's documents are kept. */
+interface Storage : Source {
     @Throws(IOException::class)
     fun write(name: String, type: String, content: File)
 
@@ -31,10 +37,11 @@ class Dbbyte(private val key: String, private val server: String, private val bu
     @Throws(IOException::class)
     fun check() = ask("GET", "/storage/$bucket/list?limit=1") { expect(it) }
 
-    override fun read(name: String): ByteArray? = ask("GET", "/storage/$bucket/download/$name") {
-        if (it.responseCode == HttpURLConnection.HTTP_NOT_FOUND) return@ask null
+    override fun read(name: String, to: OutputStream) = ask("GET", "/storage/$bucket/download/$name") {
+        if (it.responseCode == HttpURLConnection.HTTP_NOT_FOUND) return@ask false
         expect(it)
-        it.inputStream.use { body -> body.readBytes() }
+        it.inputStream.use { body -> body.copyTo(to) }
+        true
     }
 
     override fun write(name: String, type: String, content: File) {
@@ -47,8 +54,7 @@ class Dbbyte(private val key: String, private val server: String, private val bu
             content.inputStream().use { it.copyTo(out) }
             out.write(after.toByteArray())
         }
-        // Every other file has a name that was never used before.
-        if (name == INDEX) forget(name)
+        forget(name)
     }
 
     override fun delete(name: String) {
@@ -99,9 +105,32 @@ class Dbbyte(private val key: String, private val server: String, private val bu
     }
 }
 
+/** The bucket as every phone sees it, without a key. */
+class PublicAddress(private val address: String) : Source {
+    override fun read(name: String, to: OutputStream): Boolean {
+        val connection = URL(address + name).openConnection() as HttpURLConnection
+        try {
+            connection.connectTimeout = 15_000
+            connection.readTimeout = 30_000
+            when (val code = connection.responseCode) {
+                HttpURLConnection.HTTP_OK -> connection.inputStream.use { it.copyTo(to) }
+                HttpURLConnection.HTTP_NOT_FOUND -> return false
+                else -> throw IOException("Storage answered $code")
+            }
+            return true
+        } finally {
+            connection.disconnect()
+        }
+    }
+}
+
 /** For learning how it works. Everything stays in a folder on this phone. */
 class PracticeStorage(private val folder: File) : Storage {
-    override fun read(name: String) = File(folder, name).takeIf { it.exists() }?.readBytes()
+    override fun read(name: String, to: OutputStream): Boolean {
+        val file = File(folder, name)
+        if (file.exists()) file.inputStream().use { it.copyTo(to) } else return false
+        return true
+    }
     override fun write(name: String, type: String, content: File) {
         content.copyTo(File(folder, name), overwrite = true)
     }

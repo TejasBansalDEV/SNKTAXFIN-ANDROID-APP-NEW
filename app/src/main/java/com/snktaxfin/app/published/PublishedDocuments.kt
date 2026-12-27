@@ -1,10 +1,8 @@
 package com.snktaxfin.app.published
 
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.IOException
-import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.zip.ZipInputStream
 
 /**
@@ -12,7 +10,7 @@ import java.util.zip.ZipInputStream
  * documents seen once can be seen again offline. Everything here waits for the network or disk: never call it on the
  * main thread.
  */
-class PublishedDocuments(private val store: File, private val address: String) {
+class PublishedDocuments(private val store: File, private val source: Source) {
     private val list = File(store, INDEX)
 
     /** Where a file is put for another app to open. The only folder that other apps can be given access to. */
@@ -21,10 +19,10 @@ class PublishedDocuments(private val store: File, private val address: String) {
     /** What was published last time, or null if it has never been read. */
     fun saved(): List<PublishedFile>? = if (list.exists()) runCatching { readIndex(list.readText()) }.getOrNull() else null
 
-    /** What is published now. Copies of files that have gone are deleted. */
+    /** What is published now. Copies of files that have gone are deleted. [FileNotFoundException] if there is no list at all. */
     @Throws(IOException::class)
     fun refresh(): List<PublishedFile> {
-        val text = get(INDEX) { it.readBytes().decodeToString() }
+        val text = source.text(INDEX) ?: throw FileNotFoundException(INDEX)
         val files = readIndex(text)
         store.mkdirs()
         list.writeText(text)
@@ -44,7 +42,7 @@ class PublishedDocuments(private val store: File, private val address: String) {
         store.mkdirs()
         val part = File.createTempFile("new", ".$PART", store)
         try {
-            get(file.file) { input -> part.outputStream().use { input.copyTo(it) } }
+            if (!part.outputStream().use { source.read(file.file, it) }) throw FileNotFoundException(file.file)
             if (!part.renameTo(copy)) throw IOException("Could not save the file")
         } finally {
             part.delete()
@@ -71,16 +69,9 @@ class PublishedDocuments(private val store: File, private val address: String) {
         return copy
     }
 
-    private fun <T> get(name: String, use: (InputStream) -> T): T {
-        val connection = URL(address + name).openConnection() as HttpURLConnection
-        try {
-            connection.connectTimeout = 15_000
-            connection.readTimeout = 30_000
-            if (connection.responseCode != HttpURLConnection.HTTP_OK) throw IOException("Storage answered ${connection.responseCode}")
-            return connection.inputStream.use(use)
-        } finally {
-            connection.disconnect()
-        }
+    /** Deletes every copy on this phone. */
+    fun forget() {
+        store.deleteRecursively()
     }
 
     private companion object {

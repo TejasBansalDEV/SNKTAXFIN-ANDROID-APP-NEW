@@ -5,6 +5,7 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 
 /** Stands in for dbbyte.com on this computer. Its answers, and the types it refuses, are what the real one gave in December 2026. */
@@ -19,6 +20,12 @@ class FakeDbbyte : AutoCloseable {
     /** Requests starting with this fail, as if the connection were lost. */
     @Volatile var broken: String? = null
     @Volatile var key = "dbk_right"
+
+    /** How many more requests are answered before the connection is lost. */
+    val left = AtomicInteger(Int.MAX_VALUE)
+
+    /** Whether the request that is cut off still did its work, so only its answer was lost. */
+    @Volatile var lastOneArrives = false
 
     private val socket = ServerSocket(0)
     val server = "http://127.0.0.1:${socket.localPort}"
@@ -41,7 +48,9 @@ class FakeDbbyte : AutoCloseable {
         val body = input.readNBytes(headers["content-length"]?.toInt() ?: 0)
         val (method, path) = lines.first().split(" ")
         asked += "$method $path"
+        val still = left.getAndDecrement()
         val (code, answer) = when {
+            still < 0 || still == 0 && !lastOneArrives -> 500 to ByteArray(0)
             !up || broken?.let { "$method $path".startsWith(it) } == true -> 500 to ByteArray(0)
             path.startsWith("/public/") -> found(path.removePrefix("/public/"))
             headers["authorization"] != "Bearer $key" -> 401 to """{"error":"Invalid or revoked API key"}""".toByteArray()
@@ -51,7 +60,7 @@ class FakeDbbyte : AutoCloseable {
             method == "DELETE" -> if (files.remove(path.substringAfterLast('/')) == null) 404 to ByteArray(0) else OK
             path == "/purge" -> OK
             else -> 404 to ByteArray(0)
-        }
+        }.let { if (still == 0) 500 to ByteArray(0) else it }
         caller.getOutputStream().apply {
             write("HTTP/1.1 $code X\r\nContent-Length: ${answer.size}\r\nConnection: close\r\n\r\n".toByteArray())
             write(answer)

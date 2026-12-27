@@ -34,6 +34,8 @@
     <string name="home_with">With %1$s, %2$s</string>
     <string name="home_documents">Send your papers</string>
     <string name="home_documents_note">Choose files on your phone and send them by email or WhatsApp.</string>
+    <string name="home_yours">Open your documents</string>
+    <string name="home_yours_note">See papers %1$s has shared with you. You need the code you were given.</string>
     <string name="home_about">Who you will speak to</string>
     <string name="home_published">Certificates and documents</string>
     <string name="home_visit">Visit us</string>
@@ -147,9 +149,10 @@
     <string name="owner_practise">Practise</string>
     <string name="owner_practising">You are practising. Nothing here is published.</string>
     <string name="owner_stop_practising">Stop practising</string>
+    <string name="owner_public_title">Documents for everyone</string>
     <string name="owner_public">Everyone with the app can see, save and share these. Never add Aadhaar, PAN, passport, bank details or a client\'s papers. Cover signatures and personal numbers on certificates first.</string>
     <string name="owner_none">No documents yet.</string>
-    <string name="owner_add">Add documents</string>
+    <string name="owner_add">Add for everyone</string>
     <string name="owner_busy">Working… Keep this page open.</string>
     <string name="owner_change">Change</string>
     <string name="owner_name">Name clients see</string>
@@ -161,6 +164,54 @@
     <string name="owner_failed">That did not finish. The list shows what is published now. Please try again.</string>
     <string name="owner_sign_out">Sign out on this phone</string>
     <string name="close">Close</string>
+
+    <!-- The owner's list of clients. Each client has a code that opens their own documents -->
+    <string name="clients">Clients\' documents</string>
+    <string name="clients_summary">Private. Each client opens their own with a code.</string>
+    <string name="clients_intro">Add a client to get a code for them. Only someone with that code can open the documents you share there.</string>
+    <string name="clients_name">Client\'s name, only you see it</string>
+    <string name="clients_add">Add client</string>
+    <string name="clients_all">Your clients</string>
+    <string name="clients_find">Find a client</string>
+    <string name="clients_not_found">No client has that name.</string>
+    <string name="clients_earlier">Your client list was saved with your earlier key. Enter that key once to bring the list over. It does not matter if it has been cancelled.</string>
+    <string name="clients_earlier_key">Earlier key</string>
+    <string name="clients_earlier_wrong">The list could not be opened with this key. Check the key and your internet connection.</string>
+    <string name="clients_bring">Bring the list over</string>
+    <string name="clients_lost">Lost the earlier key?</string>
+    <string name="clients_lost_note">You can start a new list. Codes you have already given out keep working, but you can no longer change or delete those documents in the app.</string>
+    <string name="clients_start_again">Start a new list</string>
+    <string name="clients_start_again_sure">Yes, lose the old list</string>
+    <string name="client_code">Code for this client</string>
+    <string name="client_code_note">Anyone with this code can open these documents. Send it only to this client.</string>
+    <string name="client_send">Send the code</string>
+    <string name="client_message">SNK Tax Fin has shared documents with you.\n\n1. Open the SNK Tax Fin app: https://play.google.com/store/apps/details?id=com.snktaxfin.app\n2. Tap \"Open your documents\"\n3. Enter your code: %1$s\n\nPlease keep the code private. Anyone who has it can open your documents.</string>
+    <string name="client_old_code">The code you replaced may still work. Connect to the internet and open the client list again to switch it off.</string>
+    <string name="client_add">Add documents</string>
+    <string name="client_documents">Documents</string>
+    <string name="client_change">Change this client</string>
+    <string name="client_new_code_note">If the wrong person has the code, make a new one. The old code stops working, and you send the new one to your client.</string>
+    <string name="client_new_code">Make a new code</string>
+    <string name="client_new_code_sure">Yes, replace the code</string>
+    <string name="client_remove_note">Deleting this client deletes their documents too, and the code stops working.</string>
+    <string name="client_remove">Delete client</string>
+    <string name="client_remove_sure">Yes, delete everything</string>
+
+    <!-- What a client opens with a code -->
+    <string name="yours">Your documents</string>
+    <string name="yours_intro">%1$s can share papers with you here, such as an invoice or a filed return. Enter the code you were given.</string>
+    <string name="yours_code">Your code</string>
+    <string name="yours_open">Open my documents</string>
+    <string name="yours_not_a_code">A code has 12 letters and numbers, like K7QF-M2XP-9RTD. Please check yours.</string>
+    <string name="yours_unknown">This code does not open anything. Check it, or ask us for a new one.</string>
+    <string name="yours_no_code">No code yet?</string>
+    <string name="yours_no_code_note">Ask us on %1$s. Until then, you can see what this page looks like.</string>
+    <string name="yours_see_example">See an example</string>
+    <string name="yours_example">Example</string>
+    <string name="yours_example_note">This is a made-up document. Yours will appear here in the same way.</string>
+    <string name="yours_gone">This code no longer works. Close it below, then ask us for a new one.</string>
+    <string name="yours_private">Your code is remembered on this phone. If you share the phone, close your documents when you finish.</string>
+    <string name="yours_close">Close and forget the code</string>
 
     <string name="disclaimer">Disclaimer</string>
 </resources>

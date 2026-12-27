@@ -41,6 +41,12 @@ class Contact(private val context: Context) {
 
     fun website(address: String) = open(Intent(Intent.ACTION_VIEW, "https://$address".toUri()), R.string.no_browser, address)
 
+    /** Offers every app that can send [text], such as WhatsApp. The person chooses the app and who to send to. */
+    fun share(text: String) = open(
+        Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null),
+        R.string.no_whatsapp, Business.PHONE_SHOWN,
+    )
+
     /** Opens a published document in whichever app on the phone can show it. */
     fun view(file: File) = open(
         Intent(Intent.ACTION_VIEW)

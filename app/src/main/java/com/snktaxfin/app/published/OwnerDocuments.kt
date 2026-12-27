@@ -10,7 +10,7 @@ import java.util.UUID
 class OwnerDocuments(private val storage: Storage, val practice: Boolean, private val scratch: File) {
 
     @Throws(IOException::class)
-    fun list(): List<PublishedFile> = storage.read(INDEX)?.let { readIndex(it.decodeToString()) }.orEmpty()
+    fun list(): List<PublishedFile> = storage.text(INDEX)?.let(::readIndex).orEmpty()
 
     @Throws(IOException::class)
     fun add(file: ReadyFile) {
@@ -44,26 +44,27 @@ class OwnerDocuments(private val storage: Storage, val practice: Boolean, privat
 
     /** If the list cannot be saved, [uploaded] would be a file that nobody can see or delete, so it is taken away again. */
     private fun change(uploaded: String? = null, edit: (List<PublishedFile>) -> List<PublishedFile>) {
-        val list = File.createTempFile("list", null, scratch.apply { mkdirs() })
         try {
-            list.writeText(writeIndex(edit(list())))
-            storage.write(INDEX, "application/json", list)
+            storage.writeText(INDEX, writeIndex(edit(list())), scratch)
         } catch (e: IOException) {
             if (uploaded != null) runCatching { storage.delete(uploaded) }
             throw e
-        } finally {
-            list.delete()
         }
     }
 }
 
-/** The documents page and the owner's way into it. */
+/** Everything the app keeps for its owner: documents for everyone, documents for one client, and the ways into both. */
 class Documents(private val folder: File, address: String, private val server: String = "https://api.dbbyte.com") {
-    val published = PublishedDocuments(File(folder, "published"), address)
+    private val public = PublicAddress(address)
+    private val practice = PracticeStorage(File(folder, "practice"))
+    val published = PublishedDocuments(File(folder, "published"), public)
     val scratch = File(folder, "owner")
 
     /** Only on the owner's phone, in the app's private storage, which is never backed up. */
     private val key = File(folder, "owner-key")
+
+    /** Made from the client's code, so that it is typed only once. Only on that client's phone. */
+    private val secret = File(folder, "client-secret")
 
     /** Null until the owner has signed in on this phone. */
     fun owner(): OwnerDocuments? = if (key.exists()) OwnerDocuments(Dbbyte(key.readText(), server), practice = false, scratch) else null
@@ -81,7 +82,37 @@ class Documents(private val folder: File, address: String, private val server: S
         key.delete()
     }
 
-    fun practise() = OwnerDocuments(PracticeStorage(File(folder, "practice").apply { mkdirs() }), practice = true, scratch)
+    fun practise() = OwnerDocuments(practice, practice = true, scratch)
+
+    /** Null until the owner has signed in on this phone. */
+    fun clients(): Clients? = if (key.exists()) key.readText().let { Clients(Dbbyte(it, server), it, practice = false, scratch) } else null
+
+    fun practiseClients() = Clients(practice, "practice", practice = true, scratch)
+
+    /** Null until a client has entered a code on this phone. */
+    fun client(): PublishedDocuments? = if (secret.exists()) clientsFolder(Secret.ofHex(secret.readText())) else null
+
+    /** [java.io.FileNotFoundException] if the code opens nothing. */
+    @Throws(IOException::class)
+    fun openWith(code: String): PublishedDocuments {
+        val typed = Secret.ofCode(code)
+        val documents = clientsFolder(typed)
+        documents.refresh()
+        secret.writeText(typed.hex)
+        return documents
+    }
+
+    /** Leaves nothing of the client's on this phone. */
+    fun closeClient() {
+        client()?.forget()
+        secret.delete()
+    }
+
+    /** Looks at what was practised on this phone too, so that a practice code can be tried. */
+    private fun clientsFolder(secret: Secret) = PublishedDocuments(
+        File(folder, "client"),
+        LockedSource({ name, to -> practice.read(name, to) || public.read(name, to) }, File(folder, "client-work"), secret),
+    )
 
     companion object {
         fun of(context: Context) = Documents(context.filesDir, Business.DOCUMENTS_ADDRESS)

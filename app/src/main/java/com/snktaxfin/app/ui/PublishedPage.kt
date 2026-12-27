@@ -2,6 +2,7 @@ package com.snktaxfin.app.ui
 
 import android.graphics.Bitmap
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -71,6 +72,7 @@ import com.snktaxfin.app.sheets.Mark
 import com.snktaxfin.app.sheets.MarkArt
 import com.snktaxfin.app.sheets.SheetButton
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -81,10 +83,31 @@ private const val PREVIEW_LIMIT = 5_000_000
 
 /** The certificates and other documents that the owner has published. */
 @Composable
-fun PublishedPage(folder: PublishedDocuments, contact: Contact, onBack: () -> Unit, onOwner: () -> Unit) {
+fun PublishedPage(folder: PublishedDocuments, contact: Contact, onBack: () -> Unit, onOwner: () -> Unit) =
+    FolderPage(stringResource(R.string.published), folder, contact, onBack) {
+        Column(Modifier.padding(top = Space.x12)) {
+            LinkRow(stringResource(R.string.published_owner, Business.OWNER), stringResource(R.string.published_change), last = true, onClick = onOwner)
+        }
+    }
+
+/**
+ * Documents to read. [gone] is what to say when the whole folder has been taken away; its copies are then deleted from
+ * this phone. If the client may [keep] a document, it can always be opened in another app and saved from there.
+ */
+@Composable
+fun FolderPage(
+    title: String,
+    folder: PublishedDocuments,
+    contact: Contact,
+    onBack: () -> Unit,
+    @StringRes gone: Int? = null,
+    keep: Boolean = false,
+    below: @Composable () -> Unit,
+) {
     val colors = Snk.colors
     var files by remember { mutableStateOf<List<PublishedFile>?>(null) }
     var failed by remember { mutableStateOf(false) }
+    var missing by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
     var opened by rememberSaveable { mutableStateOf<String?>(null) }
     var fetching by remember { mutableStateOf<String?>(null) }
@@ -105,13 +128,20 @@ fun PublishedPage(folder: PublishedDocuments, contact: Contact, onBack: () -> Un
         if (files == null) files = withContext(Dispatchers.IO) { folder.saved() }
         try {
             files = withContext(Dispatchers.IO) { folder.refresh() }
-        } catch (_: IOException) {
-            failed = true
+        } catch (e: IOException) {
+            if (gone != null && e is FileNotFoundException) {
+                withContext(Dispatchers.IO) { folder.forget() }
+                files = emptyList()
+                missing = true
+            } else {
+                failed = true
+            }
         }
     }
     val shown = files
-    SubPage(stringResource(R.string.published), onBack) {
+    SubPage(title, onBack) {
         val message = when {
+            missing -> gone
             failed && shown == null -> R.string.published_failed
             failed -> R.string.published_offline
             shown == null -> R.string.published_loading
@@ -133,12 +163,10 @@ fun PublishedPage(folder: PublishedDocuments, contact: Contact, onBack: () -> Un
                 }
             }
         }
-        Column(Modifier.padding(top = Space.x12)) {
-            LinkRow(stringResource(R.string.published_owner, Business.OWNER), stringResource(R.string.published_change), last = true, onClick = onOwner)
-        }
+        below()
     }
     shown?.find { it.file == opened }?.let { file ->
-        Viewer(folder, file, { elsewhere(file) }) { opened = null }
+        Viewer(folder, file, keep, { elsewhere(file) }) { opened = null }
     }
 }
 
@@ -185,7 +213,7 @@ private suspend fun <T> load(work: () -> T): T? = withContext(Dispatchers.IO) { 
 
 /** One document on the whole screen, a page at a time. Pinch or double-tap to look closer. */
 @Composable
-private fun Viewer(folder: PublishedDocuments, file: PublishedFile, onOpenElsewhere: () -> Unit, onClose: () -> Unit) {
+private fun Viewer(folder: PublishedDocuments, file: PublishedFile, keep: Boolean, onOpenElsewhere: () -> Unit, onClose: () -> Unit) {
     val colors = Snk.colors
     val close = stringResource(R.string.close)
     var page by rememberSaveable(file.file) { mutableIntStateOf(0) }
@@ -231,9 +259,10 @@ private fun Viewer(folder: PublishedDocuments, file: PublishedFile, onOpenElsewh
                 }
             }
             Column(Modifier.fillMaxWidth().padding(horizontal = Space.margin, vertical = Space.x4), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (failed) {
-                    SheetButton(stringResource(R.string.published_elsewhere), onOpenElsewhere, Modifier.fillMaxWidth())
-                } else {
+                if (failed || keep) {
+                    SheetButton(stringResource(R.string.published_elsewhere), onOpenElsewhere, Modifier.padding(bottom = Space.x3).fillMaxWidth())
+                }
+                if (!failed) {
                     if (pages > 1) {
                         Text(stringResource(R.string.published_page, page + 1, pages), style = SnkType.label, color = colors.ink)
                         Pair(

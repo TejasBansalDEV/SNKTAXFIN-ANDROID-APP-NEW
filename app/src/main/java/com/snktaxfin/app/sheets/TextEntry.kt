@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,18 +24,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.snktaxfin.app.design.Snk
 import com.snktaxfin.app.design.SnkType
 import com.snktaxfin.app.design.Space
 
-/** A labelled line of text. A [secret] is shown as dots and is not learnt by the keyboard. */
+/** A labelled line of text. A [secret] is shown as dots and is not learnt by the keyboard. A [code] is in capitals and is never corrected. */
 @Composable
-fun TextEntry(state: TextFieldState, label: String, modifier: Modifier = Modifier, secret: Boolean = false) {
+fun TextEntry(state: TextFieldState, label: String, modifier: Modifier = Modifier, secret: Boolean = false, code: Boolean = false) {
     val colors = Snk.colors
     val source = remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
-    val style = SnkType.body.copy(color = colors.ink)
+    val style = (if (code) SnkType.figure else SnkType.body).copy(color = colors.ink)
     val field = Modifier.fillMaxWidth().semantics { contentDescription = label }
     val frame = TextFieldDecorator { inner ->
         Box(
@@ -54,7 +57,10 @@ fun TextEntry(state: TextFieldState, label: String, modifier: Modifier = Modifie
             BasicTextField(
                 state, field, textStyle = style, interactionSource = source, cursorBrush = SolidColor(colors.ink),
                 lineLimits = TextFieldLineLimits.SingleLine, decorator = frame,
+                keyboardOptions = if (code) CODE_KEYBOARD else KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             )
         }
     }
 }
+
+private val CODE_KEYBOARD = KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii)

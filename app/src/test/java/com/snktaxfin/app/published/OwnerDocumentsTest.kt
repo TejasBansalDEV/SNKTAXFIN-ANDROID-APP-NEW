@@ -73,10 +73,10 @@ class OwnerDocumentsTest {
     @Test fun `every change asks for the old list to be dropped, and asks again if that fails`() {
         val owner = documents.signIn("dbk_right")
         owner.add(pdf("LL.B"))
-        assertEquals(1, service.asked.count { it == "POST /purge" })
+        assertEquals("one for the file and one for the list", 2, service.asked.count { it == "POST /purge" })
         service.broken = "POST /purge"
         owner.add(pdf("MA"))
-        assertEquals(4, service.asked.count { it == "POST /purge" })
+        assertEquals(2 + 6, service.asked.count { it == "POST /purge" })
         assertEquals("the change is kept", listOf("LL.B", "MA"), titles())
     }
 

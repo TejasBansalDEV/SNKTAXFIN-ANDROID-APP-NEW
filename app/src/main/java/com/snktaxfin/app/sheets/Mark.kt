@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import com.snktaxfin.app.design.Snk
@@ -32,6 +33,9 @@ enum class Mark(val coral: Path, val aqua: Path) {
 
     /** A paper going into a file. */
     Documents(block(14, 6, 64, 66), block(4, 42, 84, 88)),
+
+    /** A padlock, for documents that open with a code. */
+    Private(ring(44, 36, 30, 15), block(4, 40, 84, 88)),
 
     /** Tabs: the S of the logo, two sheets, a percent sign, and two people talking. */
     HomeTab(letterS(Tint.Coral), letterS(Tint.Aqua)),
@@ -85,6 +89,8 @@ private fun both(vararg shapes: Path) = shapes.toList().joined()
 private fun around(x: Int, y: Int, r: Int) = Rect(Offset(x.toFloat(), y.toFloat()), r.toFloat())
 
 private fun disc(x: Int, y: Int, r: Int) = Path().apply { addOval(around(x, y, r)) }
+
+private fun ring(x: Int, y: Int, r: Int, hole: Int) = Path.combine(PathOperation.Difference, disc(x, y, r), disc(x, y, hole))
 
 private fun bowl(x: Int, y: Int, r: Int) = Path().apply { arcTo(around(x, y, r), 0f, 180f, true); close() }
 

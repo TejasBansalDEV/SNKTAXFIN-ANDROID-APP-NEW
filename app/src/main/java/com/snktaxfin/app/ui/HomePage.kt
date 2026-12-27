@@ -33,16 +33,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -101,7 +101,14 @@ fun HomePage(contact: Contact, go: (Route) -> Unit, clock: () -> ZonedDateTime) 
                 Hero(contact, clock)
                 SectionTitle(stringResource(R.string.home_services))
                 ServiceGrid(go)
-                DocumentsSheet(Modifier.padding(top = Space.x12)) { go(Route.documents()) }
+                BigSheet(
+                    stringResource(R.string.home_documents), stringResource(R.string.home_documents_note),
+                    Mark.Documents, Snk.colors.aquaWash, Modifier.padding(top = Space.x12),
+                ) { go(Route.documents()) }
+                BigSheet(
+                    stringResource(R.string.home_yours), stringResource(R.string.home_yours_note, Business.OWNER),
+                    Mark.Private, Snk.colors.coralWash, Modifier.padding(top = Space.x4),
+                ) { go(Route.Yours) }
                 About(go)
                 Visit(contact)
                 val privacy = stringResource(R.string.privacy)
@@ -265,13 +272,12 @@ private fun MarkTile(mark: Mark, name: String, beside: Boolean, modifier: Modifi
 }
 
 @Composable
-private fun DocumentsSheet(modifier: Modifier, onClick: () -> Unit) {
-    val title = stringResource(R.string.home_documents)
+private fun BigSheet(title: String, note: String, mark: Mark, sheet: Color, modifier: Modifier, onClick: () -> Unit) {
     Row(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(Space.corner))
-            .background(Snk.colors.aquaWash)
+            .background(sheet)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(Space.x6),
         verticalAlignment = Alignment.CenterVertically,
@@ -280,13 +286,13 @@ private fun DocumentsSheet(modifier: Modifier, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(title, style = SnkType.title, color = Snk.colors.ink)
             Text(
-                stringResource(R.string.home_documents_note),
+                note,
                 Modifier.padding(top = Space.x2),
                 style = SnkType.body,
                 color = Snk.colors.ink,
             )
         }
-        if (!isTight()) MarkArt(Mark.Documents, Modifier.size(96.dp))
+        if (!isTight()) MarkArt(mark, Modifier.size(96.dp))
     }
 }
 
@@ -319,7 +325,7 @@ private fun About(go: (Route) -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Space.x2),
         ) {
-            Text(stringResource(R.string.home_published), style = SnkType.label, color = Snk.colors.ink)
+            Text(stringResource(R.string.home_published), Modifier.weight(1f, fill = false), style = SnkType.label, color = Snk.colors.ink)
             Arrow()
         }
     }

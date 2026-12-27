@@ -46,10 +46,10 @@ val MAX_WIDTH = 600.dp
 
 /** [gap] is smaller above a ledger, whose rows bring their own space. */
 @Composable
-fun SectionTitle(text: String, modifier: Modifier = Modifier, gap: Dp = Space.x4) {
+fun SectionTitle(text: String, modifier: Modifier = Modifier, gap: Dp = Space.x4, top: Dp = Space.x12) {
     Text(
         text,
-        modifier.padding(top = Space.x12, bottom = gap).semantics { heading() },
+        modifier.padding(top = top, bottom = gap).semantics { heading() },
         style = SnkType.title,
         color = Snk.colors.ink,
     )

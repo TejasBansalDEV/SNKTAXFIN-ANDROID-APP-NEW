@@ -6,10 +6,11 @@ What you can do
 - Choose papers on your phone and send them to us from your own email or WhatsApp
 - Work out GST on a price, or find the GST already inside it, with the steps shown
 - See the certificates and documents that Gopal Bansal has published
+- Open papers shared with you alone, such as an invoice, using the code you were given
 - Call, message or email us, see our hours, and get directions to both offices
 
 Private by design
-Clients need no account, and there is no advertising and no tracking. The app does not upload or keep the papers you choose: you send them yourself, from your own email or WhatsApp. It uses the internet only for the documents Gopal Bansal publishes. Everything else works offline.
+Clients need no account, and there is no advertising and no tracking. The app does not upload or keep the papers you choose: you send them yourself, from your own email or WhatsApp. Papers shared with you are encrypted before they are uploaded, and open only with your code. The app uses the internet only for documents that Gopal Bansal has added. Everything else works offline.
 
 Not a government app
 SNK Tax Fin is a private practice. This app is not part of any government department, does not represent one, and cannot file anything with one.

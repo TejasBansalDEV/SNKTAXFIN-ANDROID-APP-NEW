@@ -63,6 +63,11 @@ value class Route(val key: String) {
         val GstFromService = Route("gst-from-service")
         val Published = Route("published")
         val Owner = Route("owner")
+        val Clients = Route("clients")
+        val PractiseClients = Route("clients-practice")
+
+        /** One client's own documents, opened with a code. */
+        val Yours = Route("yours")
         val Privacy = Route("privacy")
         val tabs = listOf(Home, Services, Gst, Contact)
         fun service(mark: Mark) = Route(SERVICE + mark.name)
@@ -139,7 +144,10 @@ private fun Page(
         service != null -> ServicePage(serviceFor(service), contact, back, go)
         route.key.startsWith(Route.documents().key) -> DocumentsPage(route.papersFor, contact, back)
         route == Route.Published -> PublishedPage(documents.published, contact, back) { go(Route.Owner) }
-        route == Route.Owner -> OwnerPage(documents, back)
+        route == Route.Owner -> OwnerPage(documents, back) { practice -> go(if (practice) Route.PractiseClients else Route.Clients) }
+        route == Route.Clients -> ClientsPage(documents, contact, practice = false, back)
+        route == Route.PractiseClients -> ClientsPage(documents, contact, practice = true, back)
+        route == Route.Yours -> YoursPage(documents, contact, back)
         route == Route.Privacy -> PrivacyPage(contact, back)
         route == Route.Services -> ServicesPage(go)
         route == Route.Gst -> TabPage(stringResource(R.string.gst_title), stringResource(R.string.gst_summary)) {

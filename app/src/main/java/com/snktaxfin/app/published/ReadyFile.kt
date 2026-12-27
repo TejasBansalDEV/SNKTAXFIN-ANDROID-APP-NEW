@@ -17,7 +17,8 @@ class ReadyFile(val content: File, val title: String, val ending: String, val ty
 
 class TooLarge : IOException("Larger than the storage service takes")
 
-private const val LIMIT = 100_000_000L
+/** The most that the storage service takes in one file. */
+const val LIMIT = 100_000_000L
 
 /**
  * Makes the chosen file ready in [scratch], which is emptied first. Pictures are always saved again as JPEG. That drops
