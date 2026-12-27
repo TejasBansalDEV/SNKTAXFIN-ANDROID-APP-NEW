@@ -70,6 +70,7 @@ Paste this into the form:
 | Is all of it encrypted in transit? | Yes |
 | Which ways to create an account does the app support? | "My app does not allow users to create an account". The owner's key is made outside the app |
 | Can people ask for their data to be deleted? | Yes. The owner deletes documents in the app, and clients can ask by email or phone, as the privacy policy says |
+| Link for asking for data to be deleted | `https://github.com/TejasBansalDEV/SNKTAXFIN-ANDROID-APP-NEW/blob/main/DELETE-DATA.md` |
 | Data types | **Name**, **Photos** and **Files and docs**. The names are the ones the owner types for clients |
 | For each: collected or shared? | Collected. Not shared: DBByte only stores them for us, and the owner chooses who sees them |
 | For each: processed only for a moment? | No, they are stored |
