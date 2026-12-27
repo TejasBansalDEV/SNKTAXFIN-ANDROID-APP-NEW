@@ -40,6 +40,11 @@ const val STORE = "store"
 const val STORE_PHONE = "w432dp-h768dp-400dpi" // 1080 x 1920
 private const val STORE_TABLET = "w810dp-h1440dp-320dpi" // 1620 x 2880
 
+/** The three screens of folding phones, in the shapes that Google asks for. */
+private const val FOLD_SQUARE = "w760dp-h760dp-320dpi" // 1520 x 1520, unfolded
+private const val FOLD_WIDE = "w960dp-h720dp-320dpi" // 1920 x 1440, unfolded and wide
+private const val FOLD_OUTER = "w400dp-h640dp-480dpi" // 1200 x 1920, folded
+
 /** Saves the icon, banner and screenshots for Google Play to app/build/store. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = STORE_PHONE)
@@ -70,6 +75,13 @@ class StorePictures {
     @Config(qualifiers = STORE_TABLET) @Test fun serviceTablet() = shoot("tablet-2-service", itr)
     @Config(qualifiers = STORE_TABLET) @Test fun gstTablet() = shoot("tablet-3-gst", Route.Gst)
     @Config(qualifiers = STORE_TABLET) @Test fun contactTablet() = shoot("tablet-4-contact", Route.Contact)
+
+    @Config(qualifiers = FOLD_SQUARE) @Test fun homeSquare() = shoot("fold-1-square-home", Route.Home)
+    @Config(qualifiers = FOLD_SQUARE) @Test fun gstSquare() = shoot("fold-2-square-gst", Route.Gst)
+    @Config(qualifiers = FOLD_WIDE) @Test fun homeWide() = shoot("fold-3-wide-home", Route.Home)
+    @Config(qualifiers = FOLD_WIDE) @Test fun servicesWide() = shoot("fold-4-wide-services", Route.Services)
+    @Config(qualifiers = FOLD_OUTER) @Test fun homeOuter() = shoot("fold-5-tall-home", Route.Home)
+    @Config(qualifiers = FOLD_OUTER) @Test fun contactOuter() = shoot("fold-6-tall-contact", Route.Contact)
 
     /** The middle 72 of the launcher icon's 108 units, which is the part a phone shows. */
     @Config(qualifiers = "w256dp-h256dp-xhdpi") @Test fun icon() {

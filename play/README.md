@@ -89,6 +89,7 @@ Clients' names and documents are encrypted before they leave the owner's phone, 
 | Feature graphic | `pictures/banner-1024x500.png` |
 | Phone screenshots | `pictures/phone-1` to `phone-8` |
 | 7-inch and 10-inch tablet screenshots | `pictures/tablet-1` to `tablet-4`, for both |
+| Foldable screenshots (optional) | `pictures/fold-1` to `fold-6`. This box needs square, 4:3 and 10:16 pictures, not only 9:16 |
 | Category | Business |
 | Email | snktaxfin@gmail.com |
 | Phone | +91 94635 80756 |
